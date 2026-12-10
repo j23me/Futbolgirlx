@@ -257,13 +257,12 @@ export function StreamScreen() {
                             {formatChange(expandedHistory.change)} <span className="font-normal text-ink-400">{timeframe}</span>
                           </p>
                         </div>
-                        <div className="flex rounded-xl bg-ink-100 p-1 dark:bg-ink-800" role="tablist" aria-label="Index chart timeframe">
+                        <div className="flex rounded-xl bg-ink-100 p-1 dark:bg-ink-800" role="group" aria-label="Index chart timeframe">
                           {TIMEFRAMES.map((range) => (
                             <button
                               key={range}
                               type="button"
-                              role="tab"
-                              aria-selected={timeframe === range}
+                              aria-pressed={timeframe === range}
                               onClick={() => setTimeframe(range)}
                               tabIndex={expandedLeague ? 0 : -1}
                               className={`tap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${timeframe === range ? 'bg-white text-ink-900 shadow-sm dark:bg-ink-700 dark:text-white' : 'text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100'}`}

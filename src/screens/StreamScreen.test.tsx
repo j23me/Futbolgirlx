@@ -84,8 +84,8 @@ describe('stream screen', () => {
     expect(screen.getByRole('region', { name: 'NWSL index history' })).toBeTruthy();
     expect(await screen.findByRole('img', { name: 'Interactive league index history chart' })).toBeTruthy();
 
-    fireEvent.click(screen.getByRole('tab', { name: '1Y' }));
-    expect(screen.getByRole('tab', { name: '1Y' }).getAttribute('aria-selected')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: '1Y' }));
+    expect(screen.getByRole('button', { name: '1Y' }).getAttribute('aria-pressed')).toBe('true');
     expect(await screen.findByText('Not enough history for this timeframe.')).toBeTruthy();
 
     fireEvent.pointerDown(document.body);
