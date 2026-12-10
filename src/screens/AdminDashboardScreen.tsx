@@ -294,7 +294,7 @@ export function AdminDashboardScreen() {
             <section className="card p-4" aria-label="Exchange controls">
               <SectionHeading title="Exchange controls" subtitle="Changes are server-enforced and recorded with the signed-in admin and reason." />
               <p className="mt-2 text-xs text-ink-400">
-                A club pause blocks trades and leaves its existing orders queued; the exchange pause also stops price ticks. Resume with a new audit reason.
+                A club pause blocks trades and price ticks for that ticker while leaving its existing orders queued. An exchange pause stops all ticks. Resume with a new audit reason.
               </p>
               <label className="mt-3 block text-xs font-semibold" htmlFor="pause-reason">Audit reason</label>
               <input

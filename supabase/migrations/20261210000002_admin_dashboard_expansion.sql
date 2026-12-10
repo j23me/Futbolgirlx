@@ -82,7 +82,7 @@ begin
   limit 1;
   v_current := coalesce(v_current, false);
   if v_current = p_paused then
-    raise exception 'requested pause state is already active';
+    raise exception 'requested pause state matches the current state';
   end if;
 
   insert into public.market_pause_events (club_id, is_paused, reason, actor_id)
@@ -198,6 +198,8 @@ begin
     from public.clubs c join public.latest_prices lp on lp.club_id = c.id
     for update of c
   loop
+    perform pg_advisory_xact_lock_shared(721, hashtext(r.id));
+    if public.admin_market_is_paused(r.id) then continue; end if;
     v_new := r.price * (1 + (random() - 0.5) * public.cfg('tick_noise')
                           + public.cfg('tick_pull') * (r.anchor_price / r.price - 1));
     v_new := greatest(r.initial_price * public.cfg('price_floor_mult'),

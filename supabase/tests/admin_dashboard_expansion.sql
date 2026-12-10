@@ -79,8 +79,23 @@ select set_config('request.jwt.claims',
   '{"sub":"00000000-0000-0000-0000-000000000094","role":"authenticated","app_metadata":{"role":"admin"}}',
   true);
 reset role;
-insert into public.price_ticks (club_id, price, source)
-select 'KC', price, 'tick' from public.latest_prices where club_id = 'KC';
+create temporary table dashboard_club_tick_counts as
+select club_id, count(*) as tick_count
+from public.price_ticks where club_id in ('KC', 'SOL')
+group by club_id;
+select public.tick_prices();
+do $$
+begin
+  if (select count(*) from public.price_ticks where club_id = 'KC') <>
+     (select tick_count from dashboard_club_tick_counts where club_id = 'KC') then
+    raise exception 'price ticks continued during a club pause';
+  end if;
+  if (select count(*) from public.price_ticks where club_id = 'SOL') <=
+     (select tick_count from dashboard_club_tick_counts where club_id = 'SOL') then
+    raise exception 'a club pause stopped unrelated club price ticks';
+  end if;
+end
+$$;
 set local role authenticated;
 do $$
 declare v_dashboard jsonb;
