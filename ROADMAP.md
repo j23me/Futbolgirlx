@@ -8,15 +8,16 @@ Futfex is a free-to-play football-club market game using non-redeemable virtual 
 
 The owner confirmed that the repository's migrations have been applied in the hosted Supabase SQL Editor. On 11 December, owner-run read-only SQL checks confirmed the `BUND` and `SERIEA` league rows, 14/14 Bundesliga clubs and 12/12 Serie A clubs with latest prices, and trade-function permissions (`anon` denied, `authenticated` allowed). The first preview build was missing the Vite Supabase variables, so its client could not load hosted clubs. The owner added them to the ignored local `.env`; a production build guard now prevents this failure from being published. The preview Worker, `https://futfex-preview.tomtom24.workers.dev`, has been rebuilt and redeployed; its homepage, JS/CSS assets, and SPA fallback return HTTP 200. The existing production URL was not changed. The assistant has not accessed hosted Supabase. Production behavior still needs a user-run smoke check.
 
-The owner then reported that German and Italian markets were still absent and no error was visible on Home. The guest Home screen hid the market-load error, and the error handler discarded Supabase's plain-object error message. Home now shows an accessible market-data error, with a regression test covering the guest view. Frontend typecheck, lint, all 115 frontend tests, build, and name check passed. Owner-run SQL Editor checks under the `anon` role returned rows from `clubs`, `latest_prices`, and `market_config` within a 5-second timeout, while the browser identifies `latest_prices` as the timed-out request. Added a new migration to rewrite that view as one indexed latest-tick lookup per club, plus a SQL regression test for result parity and anon read access. The local SQL suite is NOT CHECKED because the expected `supabase_db_Futbolgirlx` container is unavailable; owner application and preview verification remain pending.
+The owner then reported that German and Italian markets were still absent and no error was visible on Home. The guest Home screen hid the market-load error, and the error handler discarded Supabase's plain-object error message. Home now shows an accessible market-data error, with a regression test covering the guest view. Owner-run SQL Editor checks under the `anon` role returned rows from `clubs`, `latest_prices`, and `market_config` within a 5-second timeout, while the browser identifies `latest_prices` as the timed-out request. Added a migration that rewrites the view as one indexed latest-tick lookup per club, plus a SQL regression test for result parity and anon read access. Local reset, migration application, and SQL tests now pass; the local anon query plan uses the existing index and returned 147 latest-price rows in 1.615 ms. The owner must still apply the migration to hosted Supabase and verify the preview. The assistant has not accessed hosted Supabase.
 
 ### Verified locally on 11 December
 
 - Fixed app mappings for the hosted `BUND` and `SERIEA` league IDs so German and Italian market rows map to selectable app leagues.
-- Local migration reset succeeded through `20261210000002_admin_dashboard_expansion.sql`.
+- Local migration reset succeeded through `20261211000001_optimize_latest_prices.sql`.
 - Local smoke query returned 14 Bundesliga clubs and 12 Serie A clubs, each with a seed price tick.
-- Frontend tests: 113 passed across 21 files; typecheck passed.
-- All standalone SQL tests passed, and the concurrency suite passed with 400 trades, zero deadlocks, zero wallet reconciliation differences, and zero `shares_held` mismatches.
+- Frontend tests: 115 passed across 21 files; typecheck passed.
+- All standalone SQL tests, including the latest-prices regression test, passed. The concurrency suite passed with 400 trades, zero deadlocks, zero wallet reconciliation differences, and zero `shares_held` mismatches.
+- Under local `anon` role, `EXPLAIN ANALYZE` confirmed `price_ticks_club_time` index scans and returned 147 latest-price rows in 1.615 ms. Local results do not prove hosted query performance.
 - Lint passed with one existing Fast Refresh warning in `src/state/AppContext.tsx`.
 - Production build passed with the existing large-chunk warning. `npm run check:names` passed for 117 UI names.
 
@@ -33,6 +34,8 @@ These are local results only. They do not prove hosted configuration, production
 - [x] Review and commit the German/Italian app mapping fix.
 - [x] Fail production builds when the required Supabase URL or anon key is missing.
 - [x] Rebuild and redeploy the configured app to an isolated Cloudflare preview; verify homepage, assets, and SPA fallback.
+- [x] Optimize `latest_prices` with an additive migration; validate local result parity, anon access, and indexed query plan.
+- [ ] Owner applies `20261211000001_optimize_latest_prices.sql` in hosted Supabase, then verifies German and Italian markets on the preview.
 - [ ] Owner phone-check the preview's visual layout and German/Italian league selection; avoid trades until the preview's Supabase target is confirmed.
 - [ ] Confirm German and Italian leagues appear in the app after the new frontend build is deployed.
 - [ ] Owner confirms the production URL, auth redirect configuration, email confirmation/sender, admin access, and scheduled jobs.
