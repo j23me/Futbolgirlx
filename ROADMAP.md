@@ -10,7 +10,9 @@ The owner confirmed that the repository's migrations have been applied in the ho
 
 On 11 December, the latest UI bundle was explicitly deployed to the isolated `futfex-preview` Worker. Homepage, JS/CSS assets, and SPA fallback returned HTTP 200. The production Worker was not changed. Market-data and visual checks still need the owner's browser review.
 
-The league switcher now scrolls within the viewport, NSL no longer shows the "2027 market" badge, and Home's "View all" opens a dedicated all-leagues list. These fixes were deployed to the preview; static page, asset, and SPA-fallback checks returned HTTP 200. Production was not changed.
+The league switcher now scrolls within the viewport, NSL, Toppserien, and WK League show "Live", and Home's "View all" opens a dedicated all-leagues list. The all-leagues page now shows the same current league index as Stream. The account sign-up confirmation replaces the form and includes a resend action; the owner reported that no confirmation email arrived, so actual email delivery remains unverified and requires an owner-side Supabase email-provider check. These UI changes were deployed to the preview; homepage, assets, and SPA fallback returned HTTP 200. Production was not changed.
+
+The owner reports that Italy's clubs and prices are present but standings ranks are missing. The Serie A seed migration has a `final_rank` for only FC Como Women; the other 11 clubs are unranked, so the standings table shows `n/a` and those ranks do not affect position-based initial pricing. Keep the standings feature. Populate ranks from a sourced last-completed-season table; do not invent them or change the hosted database directly.
 
 The owner then reported that German and Italian markets were still absent and no error was visible on Home. The guest Home screen hid the market-load error, and the error handler discarded Supabase's plain-object error message. Home now shows an accessible market-data error, with a regression test covering the guest view. Owner-run SQL Editor checks under the `anon` role returned rows from `clubs`, `latest_prices`, and `market_config` within a 5-second timeout, while the browser identified `latest_prices` as the timed-out request. Added a migration that rewrites the view as one indexed latest-tick lookup per club, plus a SQL regression test for result parity and anon read access. Local reset, migration application, and SQL tests pass; the local anon query plan uses the existing index and returned 147 latest-price rows in 1.615 ms. The owner applied the migration to hosted Supabase and confirmed both German and Italian market cards now appear on the preview. Opening each league and confirming its club and price data is the next user check. The assistant has not accessed hosted Supabase.
 
@@ -50,7 +52,10 @@ These are local results only. They do not prove hosted configuration, production
 - [x] Add search-only aliases for official club-name queries and normalize FC/AC prefixes without displaying those names.
 - [x] Show the selected league index and 24-hour change in its Market tab.
 - [x] Rebuild and deploy the latest league-navigation fixes to the isolated preview; homepage, assets, and SPA fallback returned HTTP 200.
+- [x] Show league index prices on the all-leagues page and replace sign-up form with an email-verification state and resend action; preview static checks returned HTTP 200.
 - [ ] Open each league on the preview and verify its club list and prices load without errors.
+- [ ] Owner verifies a confirmation email arrives after signup/resend; check Supabase email delivery settings if it does not.
+- [ ] Source and populate Serie A final ranks from the last completed regular-season standings; promoted/new clubs without a prior top-flight rank remain unranked.
 - [ ] Owner phone-check the preview's visual layout and German/Italian league selection.
 - [ ] Owner confirms the production URL, auth redirect configuration, email confirmation/sender, admin access, and scheduled jobs.
 
