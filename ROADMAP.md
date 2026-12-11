@@ -107,7 +107,13 @@ Expected: both league rows exist with their respective catalog sizes; all clubs 
 8. ÖFB Frauen-Bundesliga (Austria)
 9. WK League (South Korea; added to the queue by owner confirmation)
 
-The owner says the first eight should be valued above Damallsvenskan, whose clubs are currently folding. WK League's relative value versus Damallsvenskan has not been specified. The numbered list is the implementation queue, not a valuation ranking among these leagues. No numeric valuations or final ranks have been supplied, so none are assigned here. Before implementing each league, obtain its last completed regular-season table, current-season club list and movement/status, and owner-supplied valuation for every club. Then validate ticker uniqueness and add one migration plus local SQL regression coverage. Do not change hosted Supabase.
+The owner says all nine queued leagues should be valued above Damallsvenskan, whose clubs are currently folding. The numbered list is the implementation queue, not a valuation ranking among these leagues. No numeric valuations have been supplied, so none are assigned here. Eredivisie Vrouwen standings have now been supplied; the other leagues still need their last completed regular-season table, current-season club list and movement/status, and owner-supplied valuation for every club. Then validate ticker uniqueness and add one migration plus local SQL regression coverage. Do not change hosted Supabase.
+
+### Eredivisie Vrouwen — owner inputs received
+
+- The owner supplied a 2025–26 final table for 12 clubs (22 matches) and a 2026–27 in-progress table for 10 clubs (11 matches each). Use final 2025–26 ranks for position adjustments; do not use the in-progress table as final ranking data.
+- Before implementation, collect owner valuations for all current clubs and confirm the status of De Graafschap and the prior-season clubs absent from the current table (Hera United, Excelsior, and NAC Breda). De Graafschap has no rank in the supplied prior-season table; do not infer its status or rank.
+- NAC Breda is listed as 12th in the supplied final table, but its match-stat row is incomplete. Keep unavailable stats null if needed; do not invent them.
 
 ### Preliminary brand-halo research leads — not verified market data
 
