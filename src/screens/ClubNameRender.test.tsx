@@ -175,7 +175,9 @@ describe('official club name hiding', () => {
     expect(result.textContent).toContain('ARS');
     expect(result.textContent).toContain('London (Holloway)');
     expect(document.body.textContent).not.toContain('Arsenal');
-    fireEvent.click(result);
+    fireEvent.change(search, { target: { value: 'FC Arsenal' } });
+    const prefixedResult = await screen.findByRole('button', { name: 'Open ARS, London (Holloway)' });
+    fireEvent.click(prefixedResult);
     expect(document.body.textContent).toContain('ARS');
     expect(document.body.textContent).not.toContain('Arsenal');
   });
@@ -234,7 +236,7 @@ describe('official club name hiding', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Market' }));
 
     const marketSummary = await screen.findByRole('region', { name: 'DAMALLSV league market' });
-    const firstClub = screen.getByText('HIS');
+    const firstClub = screen.getByText('HIS', { selector: 'p' });
     expect(marketSummary.textContent).toContain('League market index');
     expect(marketSummary.textContent).toContain('24h');
     expect(search.compareDocumentPosition(marketSummary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();

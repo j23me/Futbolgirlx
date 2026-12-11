@@ -10,13 +10,16 @@ The owner confirmed that the repository's migrations have been applied in the ho
 
 The owner then reported that German and Italian markets were still absent and no error was visible on Home. The guest Home screen hid the market-load error, and the error handler discarded Supabase's plain-object error message. Home now shows an accessible market-data error, with a regression test covering the guest view. Owner-run SQL Editor checks under the `anon` role returned rows from `clubs`, `latest_prices`, and `market_config` within a 5-second timeout, while the browser identified `latest_prices` as the timed-out request. Added a migration that rewrites the view as one indexed latest-tick lookup per club, plus a SQL regression test for result parity and anon read access. Local reset, migration application, and SQL tests pass; the local anon query plan uses the existing index and returned 147 latest-price rows in 1.615 ms. The owner applied the migration to hosted Supabase and confirmed both German and Italian market cards now appear on the preview. Opening each league and confirming its club and price data is the next user check. The assistant has not accessed hosted Supabase.
 
+The League Market tab now includes the selected league's index and 24-hour change below search and above the club list. Search uses internal club-name aliases, including the owner's supplied 2026–27 Serie A Femminile roster (Como 1907 and FC Como remain distinct; Juventus maps to TORI); standalone FC/AC prefixes are ignored and city names remain searchable. Search results and the rest of the UI continue to show only tickers and place labels. No hosted database changes were made for this work.
+
 ### Verified locally on 11 December
 
 - Fixed app mappings for the hosted `BUND` and `SERIEA` league IDs so German and Italian market rows map to selectable app leagues.
 - Local migration reset succeeded through `20261211000001_optimize_latest_prices.sql`.
 - Local smoke query returned 14 Bundesliga clubs and 12 Serie A clubs, each with a seed price tick.
-- Frontend tests: 115 passed across 21 files; typecheck passed.
+- Frontend tests: 116 passed across 21 files; typecheck passed.
 - All standalone SQL tests, including the latest-prices regression test, passed. The concurrency suite passed with 400 trades, zero deadlocks, zero wallet reconciliation differences, and zero `shares_held` mismatches.
+- Search regression verifies that a real club name and an FC-prefixed query find the ticker while keeping the official name out of rendered results. League Market summary placement and index behavior tests pass.
 - Under local `anon` role, `EXPLAIN ANALYZE` confirmed `price_ticks_club_time` index scans and returned 147 latest-price rows in 1.615 ms. Local results do not prove hosted query performance.
 - Lint passed with one existing Fast Refresh warning in `src/state/AppContext.tsx`.
 - Production build passed with the existing large-chunk warning. `npm run check:names` passed for 117 UI names.
@@ -37,6 +40,9 @@ These are local results only. They do not prove hosted configuration, production
 - [x] Optimize `latest_prices` with an additive migration; validate local result parity, anon access, and indexed query plan.
 - [x] Owner applied `20261211000001_optimize_latest_prices.sql` in hosted Supabase.
 - [x] Owner confirmed German and Italian market cards appear on the preview after the hosted view optimization.
+- [x] Add search-only aliases for official club-name queries and normalize FC/AC prefixes without displaying those names.
+- [x] Show the selected league index and 24-hour change in its Market tab.
+- [ ] Rebuild and deploy these latest UI changes to the isolated preview.
 - [ ] Open each league on the preview and verify its club list and prices load without errors.
 - [ ] Owner phone-check the preview's visual layout and German/Italian league selection.
 - [ ] Owner confirms the production URL, auth redirect configuration, email confirmation/sender, admin access, and scheduled jobs.

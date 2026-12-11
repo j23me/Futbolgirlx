@@ -227,7 +227,12 @@ function LeagueSwitcher({ onClose, clubLeagueIds }: { onClose: () => void; clubL
 }
 
 function normalizeSearch(value: string): string {
-  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return value.normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/(^|\s)(?:f\.?c\.?|a\.?c\.?)(?=\s|$)/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function matchesClubSearch(club: Club, query: string): boolean {
