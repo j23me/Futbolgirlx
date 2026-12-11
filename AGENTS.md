@@ -12,7 +12,8 @@ Futfex ("female football exchange") is a free-to-play virtual stock market for w
 1. **Never touch the hosted Supabase project.** Only the owner does that, by hand, in filename order, after local tests pass.
 2. **Never read or print `.env`.** Never use or ask for the `service_role` key. Only the Supabase URL and anon key go in the app.
 3. **Never edit a migration that exists.** Add a new file. Before choosing a filename, run `ls supabase/migrations` and use the next free timestamp. Never reuse one.
-4. **Valuations are owner inputs, never formulas.** Do not derive a valuation from revenue, equity or results. Use only the numbers in section 5. If a value is missing, stop and ask.
+4.Valuation proposals: When the owner explicitly requests it, the assistant may propose provisional per-club valuations using cited, dated sources and clearly explained judgment. Do not mechanically derive values from league rank, results, revenue, or equity. Label proposals provisional; do not add them to the register, source data, or migrations until the owner approves the exact values. Do not use unsourced AI summaries as evidence.
+
    - Valuation reflects the whole club's brand and backing, including the men's side, not only the women's team.
    - Valuations are never taken from unsourced AI summaries. You decide the numbers, and I record them.
 5. **No cash-out or financial services.** No cash-out, gift cards, crypto, KYC or bank linking. Optional GBP-priced virtual-currency packs and game features may be sold through Stripe when explicitly requested by the owner. Never put Stripe secrets or privileged database credentials in the client; never use the Supabase `service_role` key. Purchased currency and features remain non-redeemable.
