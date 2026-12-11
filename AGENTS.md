@@ -90,7 +90,7 @@ The eight owner-approved expansion markets are added by the later local migratio
 
 **Hosted status (owner-reported 9 Dec 2026):** The owner reports having run the pending migrations in hosted Supabase. Exact applied versions, league data, and cron status have not been independently verified; do not query the hosted project. Update this line only from owner confirmation.
 
-**Expansion-market status:** The owner confirmed that the original eight expansion-market migrations and the additive rank-correction migration `20261212000009_expansion_rank_corrections.sql` were applied in the hosted Supabase SQL Editor. Exact hosted migration versions have not been independently inspected; do not query hosted Supabase.
+**Expansion-market status:** The owner confirmed that the original eight expansion-market migrations and the additive rank-correction migration `20261212000009_expansion_rank_corrections.sql` were applied in the hosted Supabase SQL Editor. Owner-provided SQL Editor results confirm the expected corrected ranks and position adjustments for the Belgian and USL markets and Südburgenland. Exact hosted migration history has not been independently inspected; do not query hosted Supabase.
 
 ### Pattern for adding a league (one new migration per league)
 
