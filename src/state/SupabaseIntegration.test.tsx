@@ -8,6 +8,7 @@ import { TradeSheet } from '../screens/TradeSheet';
 import { CompareScreen } from '../screens/CompareScreen';
 import { AuthScreen } from '../screens/AuthScreen';
 import { ChooseLeagueScreen } from '../screens/ChooseLeagueScreen';
+import { LandingScreen } from '../screens/LandingScreen';
 import type { TradeResult } from '../types';
 
 const supabaseMock = vi.hoisted(() => {
@@ -109,6 +110,7 @@ const supabaseMock = vi.hoisted(() => {
     trades: [],
     profiles: [{ display_name: 'Test Trader' }],
   };
+  const tableErrors: Record<string, { message: string } | null> = {};
   let rpcResult: { data: unknown; error: { message: string } | null } = { data: null, error: null };
   let realtimeHandler: ((payload: { new: { club_id: string; price: number; created_at: string } }) => void) | null = null;
   const selectedFields: string[] = [];
@@ -118,7 +120,8 @@ const supabaseMock = vi.hoisted(() => {
 
   function query(table: string) {
     const data = rows[table] ?? [];
-    const result = { data, error: null };
+    const error = tableErrors[table] ?? null;
+    const result = { data, error };
     const queryBuilder = {
       select: (columns: string) => {
         selectedFields.push(columns);
@@ -130,8 +133,8 @@ const supabaseMock = vi.hoisted(() => {
       order: () => queryBuilder,
       limit: () => queryBuilder,
       range: () => queryBuilder,
-      maybeSingle: async () => ({ data: data[0] ?? null, error: null }),
-      single: async () => ({ data: data[0] ?? null, error: null }),
+      maybeSingle: async () => ({ data: data[0] ?? null, error }),
+      single: async () => ({ data: data[0] ?? null, error }),
       then: (resolve: (value: typeof result) => unknown, reject?: (reason: unknown) => unknown) => Promise.resolve(result).then(resolve, reject),
     };
     return queryBuilder;
@@ -163,12 +166,14 @@ const supabaseMock = vi.hoisted(() => {
       },
     },
     setRpcResult: (data: unknown, error: { message: string } | null = null) => { rpcResult = { data, error }; },
+    setTableError: (table: string, error: { message: string } | null) => { tableErrors[table] = error; },
     setAuthSession: (session: typeof authSession) => { authSession = session; },
     emitTick: (tick: { club_id: string; price: number; created_at: string }) => realtimeHandler?.({ new: tick }),
     reset: () => {
       rpcResult = { data: null, error: null };
       realtimeHandler = null;
       authSession = null;
+      Object.keys(tableErrors).forEach((table) => delete tableErrors[table]);
       selectedFields.length = 0;
       rpc.mockClear();
       signInWithOAuth.mockClear();
@@ -215,6 +220,14 @@ describe('Supabase integration', () => {
 
     expect(await screen.findByText('SERIE A F')).toBeTruthy();
     expect(await screen.findByText('BUNDESLIGA F')).toBeTruthy();
+  });
+
+  it('shows market data errors to guest users on the landing screen', async () => {
+    supabaseMock.setTableError('clubs', { message: 'Public club query failed.' });
+    renderApp(<LandingScreen />);
+
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain('Public club query failed.');
   });
 
   it('executes a successful buy through the server and uses its returned values', async () => {

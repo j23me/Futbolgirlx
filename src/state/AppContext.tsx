@@ -19,6 +19,14 @@ import { addToWatchlist, fetchClubsWithLatestPrices, fetchLatestPrices, fetchMar
 import { getSupabaseClient } from '../lib/supabase';
 import { useAuth } from './AuthContext';
 
+function getErrorMessage(error: unknown, fallback: string): string {
+  if (error instanceof Error) return error.message;
+  if (typeof error === 'object' && error !== null && 'message' in error && typeof error.message === 'string') {
+    return error.message;
+  }
+  return fallback;
+}
+
 interface AppState {
   // navigation
   screen: Screen;
@@ -319,7 +327,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const latestPriceTimestamps = new Map<string, number>();
 
     const reportMarketError = (error: unknown) => {
-      if (active) setMarketError(error instanceof Error ? error.message : 'Unable to load current market data.');
+      if (active) setMarketError(getErrorMessage(error, 'Unable to load current market data.'));
     };
 
     const applyPrice = (clubId: string, value: number, timestamp = Date.now()) => {

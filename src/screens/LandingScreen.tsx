@@ -104,6 +104,12 @@ export function LandingScreen() {
           </div>
         </section>
 
+        {marketError && (
+          <p role="alert" className="rounded-xl bg-error-100 dark:bg-error-500/10 px-3 py-2 text-xs text-error-700 dark:text-error-400">
+            Market data failed to load: {marketError}
+          </p>
+        )}
+
         {/* === Portfolio snapshot === */}
         <button
           onClick={() => navigate('portfolio')}
