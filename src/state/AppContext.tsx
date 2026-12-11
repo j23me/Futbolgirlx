@@ -414,7 +414,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setMarketImpactCap(config.impactCap);
       })
       .catch((configError: unknown) => {
-        setMarketError(configError instanceof Error ? configError.message : 'Unable to load market configuration.');
+        setMarketError(`market_config: ${getErrorMessage(configError, 'Unable to load market configuration.')}`);
       });
   }, []);
 

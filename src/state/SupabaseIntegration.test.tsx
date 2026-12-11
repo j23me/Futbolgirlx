@@ -227,7 +227,7 @@ describe('Supabase integration', () => {
     renderApp(<LandingScreen />);
 
     const alert = await screen.findByRole('alert');
-    expect(alert.textContent).toContain('Public club query failed.');
+    expect(alert.textContent).toContain('clubs: Public club query failed.');
   });
 
   it('executes a successful buy through the server and uses its returned values', async () => {

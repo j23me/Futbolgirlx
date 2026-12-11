@@ -450,8 +450,8 @@ export async function fetchClubsWithLatestPrices(): Promise<Club[]> {
     supabase.from('clubs').select(CLUB_COLUMNS),
     supabase.from('latest_prices').select('club_id,price,created_at'),
   ]);
-  if (clubsError) throw clubsError;
-  if (pricesError) throw pricesError;
+  if (clubsError) throw new Error(`clubs: ${clubsError.message}`);
+  if (pricesError) throw new Error(`latest_prices: ${pricesError.message}`);
 
   const prices = new Map(
     ((priceRows ?? []) as LatestPriceRow[]).map((row) => [row.club_id, row]),
@@ -534,7 +534,7 @@ export async function fetchLatestPrices(): Promise<LatestPriceRow[]> {
   const { data, error } = await getSupabaseClient()
     .from('latest_prices')
     .select('club_id,price,created_at');
-  if (error) throw error;
+  if (error) throw new Error(`latest_prices refresh: ${error.message}`);
   return (data ?? []) as LatestPriceRow[];
 }
 
