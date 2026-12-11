@@ -11,6 +11,8 @@ import { AllLeaguesScreen } from './AllLeaguesScreen';
 import { ChooseLeagueScreen } from './ChooseLeagueScreen';
 import { NWSL_CLUBS } from '../data/nwslData';
 import { DAMALLSVENSKAN_CLUBS } from '../data/damallsvenskanData';
+import { MOCK_CLUBS } from '../data/mockData';
+import { calculateLeagueIndex, formatLeagueIndex } from '../lib/leagueIndex';
 import rawData from '../data/futbolx_data.json';
 
 vi.mock('../config', async (importOriginal) => ({
@@ -207,13 +209,19 @@ describe('official club name hiding', () => {
     );
     fireEvent.click(await screen.findByRole('button', { name: 'View all leagues' }));
     await screen.findByRole('heading', { name: 'All leagues' });
-    expect(screen.getByRole('button', { name: 'Browse NWSL' })).toBeTruthy();
-    const nslLeague = screen.getByRole('button', { name: 'Browse NSL' });
-    expect(nslLeague.textContent).toContain('Live');
-    expect(screen.getByRole('button', { name: 'Browse TOPPSERIEN' }).textContent).toContain('Live');
-    expect(screen.getByRole('button', { name: 'Browse WK LEAGUE' }).textContent).toContain('Live');
+    expect(screen.getByRole('button', { name: /^Browse NWSL/ })).toBeTruthy();
+    const nslLeague = screen.getByRole('button', { name: /^Browse NSL/ });
+    const nslIndex = calculateLeagueIndex(MOCK_CLUBS.filter((club) => club.leagueId === 'nsl'));
+    expect(nslLeague.textContent).toContain(`${formatLeagueIndex(nslIndex)} pts`);
+    expect(nslLeague.textContent).not.toContain('Live');
+    const toppserienLeague = screen.getByRole('button', { name: /^Browse TOPPSERIEN/ });
+    const toppserienIndex = calculateLeagueIndex(MOCK_CLUBS.filter((club) => club.leagueId === 'toppserien'));
+    expect(toppserienLeague.textContent).toContain(`${formatLeagueIndex(toppserienIndex)} pts`);
+    const wkLeague = screen.getByRole('button', { name: /^Browse WK LEAGUE/ });
+    const wkIndex = calculateLeagueIndex(MOCK_CLUBS.filter((club) => club.leagueId === 'wk-league'));
+    expect(wkLeague.textContent).toContain(`${formatLeagueIndex(wkIndex)} pts`);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Browse NSL' }));
+    fireEvent.click(nslLeague);
     await waitFor(() => expect(screen.getByRole('button', { name: 'Change league' })).toBeTruthy());
     expect(screen.getByText('NSL')).toBeTruthy();
   });
