@@ -112,8 +112,8 @@ The owner says all nine queued leagues should be valued above Damallsvenskan, wh
 ### Eredivisie Vrouwen — owner inputs received
 
 - The owner supplied a 2025–26 final table for 12 clubs (22 matches) and a 2026–27 in-progress table for 10 clubs (11 matches each). Use final 2025–26 ranks for position adjustments; do not use the in-progress table as final ranking data.
-- The owner confirmed Hera United, Excelsior, and NAC Breda were relegated after 2025–26 during the reduction from 12 to 10 clubs. Use the actual 2026–27 league size of 10 for `club_count`, while retaining the last completed season's ranks for returning clubs.
-- De Graafschap has no rank in the supplied prior-season table; its new/promoted status still needs confirmation before assigning a rank or status.
+- The owner confirmed Hera United, Excelsior, and NAC Breda were relegated after 2025–26 during the reduction from 12 to 10 clubs. Hera United finished 10th and was automatically relegated; De Graafschap earned automatic promotion as 2025–26 Vrouwen Eerste Divisie overall champions. Use the actual 2026–27 league size of 10 for `club_count`, while retaining the last completed season's ranks for returning clubs.
+- De Graafschap has no prior Eredivisie rank because it was promoted; leave its `final_rank` null.
 - The owner wants Ajax and PSV valued above other Dutch clubs for brand reasons, but has not supplied exact valuations. Obtain owner valuations for all 10 current clubs before implementation; do not derive or fill in values.
 - NAC Breda is listed as 12th in the supplied final table, but its match-stat row is incomplete. Keep unavailable stats null if needed; do not invent them.
 
