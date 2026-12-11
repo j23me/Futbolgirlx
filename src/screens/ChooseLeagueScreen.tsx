@@ -51,7 +51,7 @@ export function ChooseLeagueScreen() {
                 <div className="flex items-center gap-2">
                   <p className="font-semibold truncate">{l.shortName}</p>
                   {l.active
-                    ? <Badge tone="success">{l.seasonStatus === 'live' || l.id === 'damallsvenskan' ? 'Live' : '2027 market'}</Badge>
+                    ? l.id === 'nsl' ? null : <Badge tone="success">{l.seasonStatus === 'live' || l.id === 'damallsvenskan' ? 'Live' : '2027 market'}</Badge>
                     : l.browseable
                       ? <Badge tone="neutral">2027 roster</Badge>
                       : <Badge tone="neutral"><Lock size={10} /> Soon</Badge>}

@@ -223,6 +223,7 @@ export type Screen =
   | 'walkthrough'
   | 'choose-league'
   | 'landing'
+  | 'all-leagues'
   | 'league-home'
   | 'club-detail'
   | 'player-profile'

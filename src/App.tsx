@@ -5,6 +5,7 @@ import { SplashScreen } from './screens/SplashScreen';
 import { WalkthroughScreen } from './screens/WalkthroughScreen';
 import { ChooseLeagueScreen } from './screens/ChooseLeagueScreen';
 import { LandingScreen } from './screens/LandingScreen';
+import { AllLeaguesScreen } from './screens/AllLeaguesScreen';
 import { LeagueHomeScreen } from './screens/LeagueHomeScreen';
 import { ClubDetailScreen } from './screens/ClubDetailScreen';
 import { PlayerProfileScreen } from './screens/PlayerProfileScreen';
@@ -29,6 +30,7 @@ function Router() {
     case 'walkthrough': return <WalkthroughScreen />;
     case 'choose-league': return <ChooseLeagueScreen />;
     case 'landing': return <LandingScreen />;
+    case 'all-leagues': return <AllLeaguesScreen />;
     case 'league-home': return <LeagueHomeScreen />;
     case 'club-detail': return <ClubDetailScreen />;
     case 'player-profile': return <PlayerProfileScreen />;

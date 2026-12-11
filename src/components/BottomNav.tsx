@@ -21,7 +21,9 @@ export function BottomNav() {
     <nav className="fixed bottom-0 inset-x-0 z-40 border-t border-ink-200/70 dark:border-ink-800 bg-white/90 dark:bg-ink-950/90 backdrop-blur-lg safe-bottom">
       <div className="mx-auto max-w-md px-2 h-16 flex items-stretch">
         {items.map((it) => {
-          const active = screen === it.key || (it.key === 'league-home' && (screen === 'club-detail' || screen === 'player-profile')) || (it.key === 'landing' && screen === 'splash');
+          const active = screen === it.key
+            || (it.key === 'league-home' && (screen === 'all-leagues' || screen === 'club-detail' || screen === 'player-profile'))
+            || (it.key === 'landing' && screen === 'splash');
           const Icon = it.icon;
           return (
             <button

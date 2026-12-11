@@ -7,6 +7,7 @@ import { LeagueHomeScreen } from './LeagueHomeScreen';
 import { ClubDetailScreen } from './ClubDetailScreen';
 import { PortfolioScreen } from './PortfolioScreen';
 import { LandingScreen } from './LandingScreen';
+import { AllLeaguesScreen } from './AllLeaguesScreen';
 import { ChooseLeagueScreen } from './ChooseLeagueScreen';
 import { NWSL_CLUBS } from '../data/nwslData';
 import { DAMALLSVENSKAN_CLUBS } from '../data/damallsvenskanData';
@@ -70,6 +71,17 @@ function Navigate({ screen: target, clubId = 'LA', leagueId }: {
 function ChooseLeagueFlow() {
   const { screen } = useApp();
   return screen === 'league-home' ? <LeagueHomeScreen /> : <ChooseLeagueScreen />;
+}
+
+function LandingBrowseFlow() {
+  const app = useApp();
+  useEffect(() => {
+    if (app.screen === 'splash') app.navigate('landing');
+  }, [app]);
+
+  if (app.screen === 'all-leagues') return <AllLeaguesScreen />;
+  if (app.screen === 'league-home') return <LeagueHomeScreen />;
+  return <LandingScreen />;
 }
 
 function LeagueSearchFlow() {
@@ -143,6 +155,8 @@ describe('official club name hiding', () => {
     const swedenCard = screen.getByRole('button', { name: 'Browse Damallsvenskan' });
     expect(swedenCard.textContent).toContain('Live');
     expect(swedenCard.textContent).not.toContain('2027 market');
+    const nslCard = await screen.findByRole('button', { name: 'Browse Northern Super League' });
+    expect(nslCard.textContent).not.toContain('2027 market');
   });
 
   it('shows Damallsvenskan as live during league selection onboarding', async () => {
@@ -154,6 +168,7 @@ describe('official club name hiding', () => {
     const swedenCard = screen.getByRole('button', { name: /DAMALLSV/ });
     expect(swedenCard.textContent).toContain('Live');
     expect(swedenCard.textContent).not.toContain('2027 market');
+    expect(screen.getByRole('button', { name: /NSL/ }).textContent).not.toContain('2027 market');
     view.unmount();
   });
 
@@ -164,6 +179,25 @@ describe('official club name hiding', () => {
     const swedenOption = await screen.findByRole('button', { name: /DAMALLSV/ });
     expect(swedenOption.textContent).toContain('Live');
     expect(swedenOption.textContent).not.toContain('2027 market');
+    expect(screen.getByRole('button', { name: /NSL/ }).textContent).not.toContain('2027 market');
+    const menu = screen.getByRole('region', { name: 'League options' });
+    expect(menu.className).toContain('max-h-[calc(100dvh-5rem)]');
+    expect(menu.className).toContain('overflow-y-auto');
+  });
+
+  it('opens the full league list from Home before a league is selected', async () => {
+    localStorage.clear();
+    render(
+      <AuthProvider><AppProvider><LandingBrowseFlow /></AppProvider></AuthProvider>,
+    );
+    fireEvent.click(await screen.findByRole('button', { name: 'View all leagues' }));
+    await screen.findByRole('heading', { name: 'All leagues' });
+    expect(screen.getByRole('button', { name: 'Browse NWSL' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Browse NSL' })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Browse NSL' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Change league' })).toBeTruthy());
+    expect(screen.getByText('NSL')).toBeTruthy();
   });
 
   it('finds a club by its real name but displays only its ticker and place label', async () => {

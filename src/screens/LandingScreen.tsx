@@ -140,7 +140,7 @@ export function LandingScreen() {
         <section>
           <div className="flex items-center justify-between mb-2.5">
             <h2 className="font-display font-bold text-sm flex items-center gap-2"><Trophy size={15} className="text-ink-400" /> Leagues</h2>
-            <button onClick={() => navigate('league-home')} className="tap text-xs font-semibold text-primary-600 dark:text-primary-400">View all ›</button>
+            <button onClick={() => navigate('all-leagues')} aria-label="View all leagues" className="tap text-xs font-semibold text-primary-600 dark:text-primary-400">View all ›</button>
           </div>
           <div className="flex gap-2.5 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1">
             {[...liveLeagues, ...browseableLeagues].map((l) => (
@@ -152,9 +152,11 @@ export function LandingScreen() {
               >
                 <div className="flex items-center gap-2">
                   <Flag code={l.countryCode} size={28} />
-                  <Badge tone={l.active ? 'success' : 'neutral'}>
-                    {l.seasonStatus === 'live' || l.id === 'damallsvenskan' ? 'Live' : l.active ? '2027 market' : '2027 roster'}
-                  </Badge>
+                  {l.id !== 'nsl' && (
+                    <Badge tone={l.active ? 'success' : 'neutral'}>
+                      {l.seasonStatus === 'live' || l.id === 'damallsvenskan' ? 'Live' : l.active ? '2027 market' : '2027 roster'}
+                    </Badge>
+                  )}
                 </div>
                 <div>
                   <p className="font-semibold text-sm leading-tight">{l.shortName}</p>

@@ -202,8 +202,12 @@ function LeagueSwitcher({ onClose, clubLeagueIds }: { onClose: () => void; clubL
   }, [clubLeagueIds]);
   return (
     <>
-      <div className="fixed inset-0 z-30" onClick={onClose} />
-      <div className="absolute top-14 right-3 z-30 w-64 card p-2 animate-scale-in shadow-card-lg">
+      <div className="fixed inset-0 z-40" onClick={onClose} aria-hidden="true" />
+      <div
+        role="region"
+        aria-label="League options"
+        className="fixed top-14 right-3 z-50 w-64 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain card p-2 animate-scale-in shadow-card-lg"
+      >
         {leagues.map((l) => (
           <button
             key={l.id}
@@ -217,7 +221,7 @@ function LeagueSwitcher({ onClose, clubLeagueIds }: { onClose: () => void; clubL
               <span className="block text-[10px] text-ink-400 truncate">{l.country}</span>
             </span>
             {l.active
-              ? <Badge tone="success">{l.seasonStatus === 'live' || l.id === 'damallsvenskan' ? 'Live' : '2027 market'}</Badge>
+              ? l.id === 'nsl' ? null : <Badge tone="success">{l.seasonStatus === 'live' || l.id === 'damallsvenskan' ? 'Live' : '2027 market'}</Badge>
               : l.browseable ? <Badge tone="neutral">2027</Badge> : <Badge tone="neutral">Soon</Badge>}
           </button>
         ))}
