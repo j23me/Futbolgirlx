@@ -11,6 +11,8 @@ import type { PricePoint } from '../types';
 import {
   calculateLeagueIndex,
   calculateLeagueIndexChange,
+  formatLeagueIndex,
+  formatLeagueIndexChange,
   getLeagueIndexTimeframe,
   type LeagueIndexTimeframe,
 } from '../lib/leagueIndex';
@@ -23,17 +25,6 @@ const HISTORY_RANGE: Record<LeagueIndexTimeframe, PriceHistoryRange> = {
 };
 
 type PriceHistories = Record<string, PricePoint[]>;
-
-function formatIndex(value: number | null): string {
-  return value === null
-    ? 'n/a'
-    : value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function formatChange(value: number | null): string {
-  if (value === null) return 'n/a';
-  return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
-}
 
 export function StreamScreen() {
   const { clubs, navigate } = useApp();
@@ -219,16 +210,16 @@ export function StreamScreen() {
                       key={league.id}
                       type="button"
                       onClick={() => setExpandedLeagueId(isExpanded ? null : league.id)}
-                      aria-label={`${league.label}, ${formatIndex(league.index)} points, ${formatChange(league.change24h)} in 24 hours`}
+                      aria-label={`${league.label}, ${formatLeagueIndex(league.index)} points, ${formatLeagueIndexChange(league.change24h)} in 24 hours`}
                       aria-expanded={isExpanded}
                       aria-controls="league-index-panel"
                       className={`tap tap-scale card flex min-w-[148px] flex-col gap-1 p-3 text-left transition-colors hover:border-primary-300 dark:hover:border-primary-700 ${isExpanded ? 'border-primary-400 dark:border-primary-600' : ''}`}
                     >
                       <span className="font-display text-xs font-extrabold">{league.label}</span>
                       <span className="flex items-center justify-between gap-2">
-                        <span className="tabular text-sm font-bold">{formatIndex(league.index)}</span>
+                        <span className="tabular text-sm font-bold">{formatLeagueIndex(league.index)}</span>
                         <span className={`tabular text-xs font-semibold ${league.change24h === null ? 'text-ink-400' : league.change24h >= 0 ? 'text-success-700 dark:text-success-400' : 'text-error-700 dark:text-error-400'}`}>
-                          {formatChange(league.change24h)}
+                          {formatLeagueIndexChange(league.change24h)}
                         </span>
                       </span>
                     </button>
@@ -254,7 +245,7 @@ export function StreamScreen() {
                         <div>
                           <h3 className="font-display text-sm font-bold">{expandedLeague.label} index</h3>
                           <p className={`mt-1 tabular text-sm font-bold ${expandedHistory.change === null ? 'text-ink-400' : expandedHistory.change >= 0 ? 'text-success-700 dark:text-success-400' : 'text-error-700 dark:text-error-400'}`}>
-                            {formatChange(expandedHistory.change)} <span className="font-normal text-ink-400">{timeframe}</span>
+                            {formatLeagueIndexChange(expandedHistory.change)} <span className="font-normal text-ink-400">{timeframe}</span>
                           </p>
                         </div>
                         <div className="flex rounded-xl bg-ink-100 p-1 dark:bg-ink-800" role="group" aria-label="Index chart timeframe">

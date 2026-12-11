@@ -10,6 +10,17 @@ const TIMEFRAME_MS: Record<LeagueIndexTimeframe, number> = {
   '1Y': 365 * DAY_MS,
 };
 
+export function formatLeagueIndex(value: number | null): string {
+  return value === null
+    ? 'n/a'
+    : value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+export function formatLeagueIndexChange(value: number | null): string {
+  if (value === null) return 'n/a';
+  return `${value >= 0 ? '+' : ''}${value.toFixed(2)}%`;
+}
+
 type IndexClub = Pick<Club, 'initialPrice' | 'currentPrice' | 'priceHistory'>;
 
 function indexForPrices(clubs: IndexClub[], getPrice: (club: IndexClub) => number | null): number | null {

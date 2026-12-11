@@ -166,14 +166,17 @@ describe('official club name hiding', () => {
     expect(swedenOption.textContent).not.toContain('2027 market');
   });
 
-  it('does not find a club from another league by its real name', async () => {
+  it('finds a club by its real name but displays only its ticker and place label', async () => {
     localStorage.clear();
     render(<AuthProvider><AppProvider><LeagueSearchFlow /></AppProvider></AuthProvider>);
     const search = await screen.findByRole('textbox', { name: 'Search all clubs' });
     fireEvent.change(search, { target: { value: 'Arsenal' } });
-    await waitFor(() => {
-      expect(screen.queryByRole('button', { name: 'Open ARS, London (Holloway)' })).toBeNull();
-    });
+    const result = await screen.findByRole('button', { name: 'Open ARS, London (Holloway)' });
+    expect(result.textContent).toContain('ARS');
+    expect(result.textContent).toContain('London (Holloway)');
+    expect(document.body.textContent).not.toContain('Arsenal');
+    fireEvent.click(result);
+    expect(document.body.textContent).toContain('ARS');
     expect(document.body.textContent).not.toContain('Arsenal');
   });
 
@@ -216,6 +219,26 @@ describe('official club name hiding', () => {
     for (const club of DAMALLSVENSKAN_CLUBS) {
       expect(screen.getAllByText(club.id).length).toBeGreaterThan(0);
     }
+  });
+
+  it('shows the selected league market index below search and above its club cards', async () => {
+    localStorage.clear();
+    render(
+      <AuthProvider><AppProvider>
+        <Navigate screen="league-home" leagueId="damallsvenskan" />
+      </AppProvider></AuthProvider>,
+    );
+
+    const search = await screen.findByRole('textbox', { name: 'Search all clubs' });
+    expect(screen.queryByRole('region', { name: 'DAMALLSV league market' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Market' }));
+
+    const marketSummary = await screen.findByRole('region', { name: 'DAMALLSV league market' });
+    const firstClub = screen.getByText('HIS');
+    expect(marketSummary.textContent).toContain('League market index');
+    expect(marketSummary.textContent).toContain('24h');
+    expect(search.compareDocumentPosition(marketSummary) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(marketSummary.compareDocumentPosition(firstClub) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('opens a Swedish club detail with a tradable price and provenance label', () => {

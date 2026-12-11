@@ -14,6 +14,8 @@ import { FooterNav } from '../components/BottomNav';
 import { Flag } from '../components/Flag';
 import { HIDE_OFFICIAL_CLUB_NAMES } from '../config';
 import { MOCK_CLUBS_BY_ID } from '../data';
+import { LeagueMarketSummary } from '../components/LeagueMarketSummary';
+import { CLUB_SEARCH_ALIASES } from '../data/clubSearchAliases';
 
 export function LeagueHomeScreen() {
   const { clubs, navigate, selectedLeagueId, marketError } = useApp();
@@ -101,6 +103,10 @@ export function LeagueHomeScreen() {
             className="w-full h-10 pl-9 pr-3 rounded-xl bg-ink-100 dark:bg-ink-800 text-sm placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-primary-400"
           />
         </div>
+
+        {tab === 'market' && league && (
+          <LeagueMarketSummary clubs={sorted} leagueName={league.shortName} />
+        )}
 
         {searchSuggestions.length > 0 && (
           <div className="card mb-3 p-2" aria-label="Matching clubs across leagues">
@@ -235,6 +241,7 @@ function matchesClubSearch(club: Club, query: string): boolean {
     club.city,
     club.displayName,
     source?.displayName,
+    ...(CLUB_SEARCH_ALIASES[club.id] ?? []),
   ].some((value) => typeof value === 'string' && normalizeSearch(value).includes(normalizedQuery));
 }
 
