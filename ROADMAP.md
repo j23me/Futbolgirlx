@@ -6,7 +6,7 @@
 
 Futfex is a free-to-play football-club market game using non-redeemable virtual FXD. Core account, market, trading, portfolio, history, order, stream, store-preview, and admin features are implemented locally. The app uses Supabase for shared market/account data and Cloudflare for the frontend deployment.
 
-The owner confirmed that the repository's migrations have been applied in the hosted Supabase SQL Editor. The assistant has not accessed hosted Supabase. A local reset applied every migration successfully; this verifies the repository migrations locally, not the hosted project's final state. Production behavior and the current Cloudflare deployment still need a user-run smoke check.
+The owner confirmed that the repository's migrations have been applied in the hosted Supabase SQL Editor. On 11 December, owner-run read-only SQL checks confirmed the `BUND` and `SERIEA` league rows, 14/14 Bundesliga clubs and 12/12 Serie A clubs with latest prices, and trade-function permissions (`anon` denied, `authenticated` allowed). The assistant has not accessed hosted Supabase. Production behavior and the current Cloudflare deployment still need a user-run smoke check.
 
 ### Verified locally on 11 December
 
@@ -27,8 +27,9 @@ These are local results only. They do not prove hosted configuration, production
 - [x] Reconcile `BUND` and `SERIEA` IDs between the database and app league catalog.
 - [x] Reset local Supabase through all migrations and run local SQL and concurrency tests.
 - [x] Run frontend typecheck, lint, tests, production build, and official-name check.
-- [ ] Review the final diff and confirm German and Italian leagues appear in the app after the new frontend build is deployed.
-- [ ] Owner runs the hosted read-only smoke query below and shares the output if anything differs.
+- [x] Owner-run hosted SQL smoke check confirmed German/Italian club counts, latest prices, and trade-function permissions.
+- [x] Review and commit the German/Italian app mapping fix.
+- [ ] Confirm German and Italian leagues appear in the app after the new frontend build is deployed.
 - [ ] Owner confirms the production URL, auth redirect configuration, email confirmation/sender, admin access, and scheduled jobs.
 
 ### Tomorrow — release only if all launch gates pass
@@ -42,9 +43,9 @@ These are local results only. They do not prove hosted configuration, production
 - [ ] If any critical check fails, hold the public launch; fix and rerun the affected checks.
 - [ ] If all checks pass, owner makes the go-live decision and monitors the initial release.
 
-### Owner-run hosted SQL smoke check
+### Owner-run hosted SQL smoke check — completed 11 December
 
-Run in the hosted Supabase SQL Editor and share the result. This is read-only and does not require credentials to be shared:
+The owner ran these read-only queries in the hosted Supabase SQL Editor. Results confirmed `BUND` (Germany, 2025-26, 14 clubs), `SERIEA` (Italy, 2025-26, 12 clubs), latest prices for all clubs, and the expected trade-function permissions. No credentials were shared.
 
 ```sql
 select id, name, country, season_label, club_count
