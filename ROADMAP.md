@@ -1,139 +1,110 @@
 # Futfex Roadmap
 
-*Last updated 3 December 2026. Dates after today are proposed targets, not commitments. Move them as you go.*
+*Canonical roadmap. Updated 11 December 2026. Target: prepare for owner-approved go-live on 12 December; this is a target, not a guarantee.*
 
-## Status, 3 December 2026
-The shared market is live. Sign-up, the 10,000 FXD wallet, buy and sell through the database, server-side price ticks, charts, portfolio, watchlist and profile all work. The front end is **deployed on Cloudflare** at `futbolgirlx.tomtom24.workers.dev`. The hosted Supabase project has migrations 1 to 5 and NWSL only (16 clubs). Damallsvenskan (14) and WSL (14) are built locally (44 clubs) but not yet on the hosted project.
+## Current status
 
-**Next, in order**
-1. Re-run the audit; clear the remaining FAIL and PARTIAL items.
-2. Apply the tested league and share-count migrations to the hosted project, in filename order, when the owner is ready.
-3. Redeploy to Cloudflare so the site shows the new leagues.
-4. Harden before outside users: email confirmation on with a proper sender, minimum password length, Turnstile, Supabase redirect URLs.
-5. Closed beta.
-6. Fantasy league system (design questions are in `HANDOFF.md`, section 9).
+Futfex is a free-to-play football-club market game using non-redeemable virtual FXD. Core account, market, trading, portfolio, history, order, stream, store-preview, and admin features are implemented locally. The app uses Supabase for shared market/account data and Cloudflare for the frontend deployment.
 
-## 1. What we are building
-**Futfex** ("female football exchange") is a free-to-play virtual stock market for women's football clubs. Users get 10,000 FXD of virtual currency and buy and sell shares at simulated prices. It has real-feeling mechanics (bid and ask spread, price impact, unrealized P&L, watchlists, charts) but **no real money**: nothing can be converted to cash, gift cards or crypto. The owner sets every valuation.
+The owner confirmed that the repository's migrations have been applied in the hosted Supabase SQL Editor. The assistant has not accessed hosted Supabase. A local reset applied every migration successfully; this verifies the repository migrations locally, not the hosted project's final state. Production behavior and the current Cloudflare deployment still need a user-run smoke check.
 
-Starting share price = club valuation / 10,000,000 shares, in every league. Prices then move on trading, league position and demand.
+### Verified locally on 11 December
 
-## 2. Tech stack
-| Layer | Stack |
-|---|---|
-| Front end | React 18, TypeScript 5, Vite 5, Tailwind 3, lucide-react |
-| Routing and state | Custom `screen` state in `App.tsx`; React Context (`AppProvider`, `AuthContext`) |
-| Backend | Supabase: Postgres, Auth, RLS, Realtime, pg_cron |
-| Trading engine | Atomic `execute_trade` database function; ticks by cron every minute |
-| Tests | Vitest and Testing Library, plus SQL tests in `supabase/tests` |
-| Dev | GitHub Codespaces, GitHub Copilot, local Supabase on Docker |
-| Hosting | **Cloudflare** (deployed; `futbolgirlx.tomtom24.workers.dev`) |
-| Payments | **Stripe**, Phase 6 only, with the conditions in section 6 |
-| Live data | Licensed football API, called only from the backend (Phase 5) |
+- Fixed app mappings for the hosted `BUND` and `SERIEA` league IDs so German and Italian market rows map to selectable app leagues.
+- Local migration reset succeeded through `20261210000002_admin_dashboard_expansion.sql`.
+- Local smoke query returned 14 Bundesliga clubs and 12 Serie A clubs, each with a seed price tick.
+- Frontend tests: 113 passed across 21 files; typecheck passed.
+- All standalone SQL tests passed, and the concurrency suite passed with 400 trades, zero deadlocks, zero wallet reconciliation differences, and zero `shares_held` mismatches.
+- Lint passed with one existing Fast Refresh warning in `src/state/AppContext.tsx`.
+- Production build passed with the existing large-chunk warning. `npm run check:names` passed for 117 UI names.
 
-**Rule:** only the Supabase URL and `anon` key go in the front end. The `service_role` key is never used in the app.
+These are local results only. They do not prove hosted configuration, production deployment, or live user flows.
 
-## 3. Where we are
-### Done
-- [x] Concept, rules, MVP scope; profile page spec without KYC or payments
-- [x] Supabase schema, trade function, ticks, RLS; concurrency-tested (400 concurrent buys, 0 deadlocks)
-- [x] Auth, 10,000 FXD wallet, buy and sell, portfolio, trade history, watchlist, profile, CSV export
-- [x] Price charts (1D to All), daily candles, portfolio snapshots, live updates
-- [x] Simple mode (default) and Advanced mode; glossary and explanation screens
-- [x] Demand-sticks pricing (`supply_depth` 5000); hosted and tested
-- [x] Official club names hidden from the UI, with a check script
-- [x] Ticker rename AC to LA and GTH to NYNJ, applied to the hosted project
-- [x] **Deployed to Cloudflare** (`futbolgirlx.tomtom24.workers.dev`)
-- [x] Five cron jobs active on the hosted project
-- [x] Damallsvenskan and WSL data and migrations written (local only)
-- [x] Share count standardized at 10,000,000 per club; buy cap and available-share display connected (local only)
-- [x] Audit report committed (`docs/audit/AUDIT_2026-12-03.md`)
+## Go-live checklist
 
-### From the 3 Dec audit (open)
-- [ ] The default name scan must read club names from every league's data
-- [ ] Remove any remaining High/Low valuation display; show provenance only
-- [ ] Pricing and help copy still mentions old numbers in places (for example 150000)
-- [ ] Old project names (FutbolX, Futbolgirlx) remain in places; package and repo rename later
-- [ ] Phone check of the league switcher: no screen may mix leagues
+### Today — finish and hand off
 
-### Open data items
-- [ ] Tickers for Sweden and the WSL (owner decides; geographic, unique)
-- [ ] Valuations for Sweden and the WSL (owner decides; give the £ and SEK exchange rates used)
-- [ ] WSL: Crystal Palace shows 2 wins, 3 draws, 6 losses but 6 points (results give 9); correct before the standings are used
+- [x] Reconcile `BUND` and `SERIEA` IDs between the database and app league catalog.
+- [x] Reset local Supabase through all migrations and run local SQL and concurrency tests.
+- [x] Run frontend typecheck, lint, tests, production build, and official-name check.
+- [ ] Review the final diff and confirm German and Italian leagues appear in the app after the new frontend build is deployed.
+- [ ] Owner runs the hosted read-only smoke query below and shares the output if anything differs.
+- [ ] Owner confirms the production URL, auth redirect configuration, email confirmation/sender, admin access, and scheduled jobs.
 
-## 4. Roadmap
-### Phase 1: Single-player prototype. Done.
-### Phase 2: Shared market backend. Done (brought forward from 1 to 21 Dec).
-- [x] Supabase project, schema, auth, onboarding, atomic trades, RLS, concurrency tests, server-side ticks, front end on Supabase
+### Tomorrow — release only if all launch gates pass
 
-### Phase 3: Complete the MVP (now to mid-January 2027)
-- [x] Profile page, portfolio history chart, watchlist
-- [ ] Market movers and standings dashboard
-- [x] Share-count and float-cap fix (local migration and app; hosted project not changed)
-- [ ] Add Damallsvenskan and WSL to the hosted market and the app
-- [ ] Visible "virtual currency, not real money" disclaimer; terms and privacy pages
-- [ ] Compliance scan: nothing converts virtual currency to cash, gift cards or crypto; no wording that implies real securities or investment advice
-- [ ] Trademarks: the UI hides official names, but the data and bundle still contain them. Decide with a lawyer: league names, real results and statistics, real player names, and how the app says it is not affiliated with any league or club
-- [ ] Milestone: MVP feature-complete
+- [ ] Deploy the validated frontend to Cloudflare.
+- [ ] On the production URL, test sign-up/sign-in, email confirmation, onboarding, league selection, club detail, buy/sell, portfolio/history, watchlist, and sign-out.
+- [ ] Confirm Germany and Italy appear and open; verify their clubs/prices load.
+- [ ] Confirm price ticks/realtime updates and admin-only access work; verify a non-admin cannot access admin functions.
+- [ ] Confirm the visible copy describes a free-to-play game and virtual currency; verify no cash-out, real-money trading, or disabled checkout claims are misleading.
+- [ ] Check mobile layouts, browser console/network errors, error handling, and privacy/disclaimer links.
+- [ ] If any critical check fails, hold the public launch; fix and rerun the affected checks.
+- [ ] If all checks pass, owner makes the go-live decision and monitors the initial release.
 
-### Phase 4: Closed beta (target mid-January to mid-February 2027)
-- [x] Front end deployed on Cloudflare
-- [ ] Add the site URL and `http://localhost:5173` to Supabase redirect URLs; set the Site URL
-- [ ] Email confirmation on with a proper sender; minimum password length; Cloudflare Turnstile
-- [ ] Domain and DNS on Cloudflare
-- [ ] Invite 20 to 50 testers; error tracking and basic analytics
-- [ ] Tune spread, price impact and drift with real usage
-- [ ] Conditional orders (limit, stop-loss, take-profit, trailing stop) and the Pro tier after the beta
-- [ ] Milestone: beta review, then decide on public launch
+### Owner-run hosted SQL smoke check
 
-### Phase 5: More leagues, live data, 2027 season
-- [ ] Load further leagues the owner lists (same pipeline as `HANDOFF.md`, Appendix B)
-- [ ] Choose and license a football data API; nightly ingestion from a backend job
-- [ ] Prices driven by live match results
-- [ ] Off-season update: transfers, expansion clubs, new valuations
-- [ ] Align launch with the 2027 season starts (check each league's schedule)
+Run in the hosted Supabase SQL Editor and share the result. This is read-only and does not require credentials to be shared:
 
-### Phase 6: Fantasy league system and revenue
-- [ ] Fantasy league system: settle the six design questions in `HANDOFF.md`, section 9, then design schema, security and prompts
-- [ ] Private friend leagues; sponsor-funded tournaments (free to enter; legal check first)
-- [ ] Player trading, once real player data exists
-- [ ] Pro tier, currency packs, affiliate links, taken through **Stripe** only after the section 6 checks
-- Leaderboards were dropped (29 Nov 2026). They return only inside the fantasy system, if the owner wants them.
+```sql
+select id, name, country, season_label, club_count
+from public.leagues
+where id in ('BUND', 'SERIEA')
+order by id;
 
-## 5. Rules that must not break
-1. Virtual currency only: no cash-out, gift cards or crypto, ever.
-2. No KYC, bank linking or real-money payment code until a monetization phase is deliberately started.
-3. Every value shows where it came from ("Forbes 2026" or "Futfex valuation"); unknown values display "n/a", never 0. No confidence grades.
-4. Copy says "free-to-play game" and "virtual currency", never "invest" or promises of gains.
-5. API keys live on the server only.
-6. The UI never displays official club names or logos. Run `python3 scripts/check_no_official_names.py` before every release.
-7. Every league uses 10,000,000 shares: `initial_price` = `valuation_usd` / 10,000,000. No league gets its own share count.
-8. Never edit an applied migration; add a new one. Never touch the hosted project except by the owner, in filename order, after local tests pass.
+select c.league_id,
+       count(*) as clubs,
+       count(*) filter (where p.club_id is not null) as clubs_with_latest_price
+from public.clubs c
+left join public.latest_prices p on p.club_id = c.id
+where c.league_id in ('BUND', 'SERIEA')
+group by c.league_id
+order by c.league_id;
 
-## 6. Decisions made
-| Date | Decision | Notes |
-|---|---|---|
-| 21 Nov 2026 | **Supabase** backend; **Cloudflare** hosting, DNS, CDN and WAF; **Stripe** for future payments | Stripe is Phase 6 only |
-| 22 Nov 2026 | **Pricing:** valuation sets the start; final regular-season position sets the base level (+6% for 1st to -6% for last); playoffs do not affect price | Values live in `market_config` |
-| 22 Nov 2026 | **The UI never shows official club names.** Ticker plus a city or place label | Display rule only; data is unchanged |
-| 22 Nov 2026 | **Tickers identify clubs**, unique across all leagues | Geographic, never nicknames (hence LA and NYNJ) |
-| 29 Nov 2026 | **Simple mode by default, Advanced mode as an option.** Glossary entry for every feature. No leaderboards. The long-run price is never shown | Paid tiers gate quantity and convenience, not the existence of a tool |
-| 1 Dec 2026 | **Demand sticks:** shares held raise the long-run level (`supply_depth` 5000) | Buy then sell returns the level exactly |
-| 3 Dec 2026 | **No data grading.** The owner supplies data and sets valuations; provenance labels only | Flag only what would break the product |
-| 3 Dec 2026 | **Brand: Futfex**, "female football exchange" | Repo and package still say Futbolgirlx |
-| 3 Dec 2026 | **One share count for every league: 10,000,000.** `initial_price` = valuation / 10,000,000, same as the NWSL | `supply_depth` and `max_order_qty` stay global. Float cap enforced in `execute_trade` |
-| 3 Dec 2026 | **Cloudflare deployment exists** at `futbolgirlx.tomtom24.workers.dev` | No second deployment needed; redeploy to ship changes |
+select
+  has_function_privilege('anon', 'public.execute_trade(text,text,bigint)', 'EXECUTE') as anon_can_trade,
+  has_function_privilege('authenticated', 'public.execute_trade(text,text,bigint)', 'EXECUTE') as authenticated_can_trade;
+```
 
-### Conditions before any Stripe work
-1. **Closed-loop currency.** FXD must never be convertible or transferable between users for value. Confirm Stripe's position on virtual currency directly with Stripe.
-2. **Sponsor-funded prizes.** Free-to-enter, sponsor-funded prizes may still need Stripe approval. Ask before launching tournaments, and get legal advice.
-3. **"Trading" language.** Describe the product as a free-to-play game, not an investment product, in the app, store pages and the Stripe application.
-4. **Mobile apps.** In-app purchases normally go through Apple and Google billing, not Stripe.
-5. **Legal review** of terms, privacy and the virtual-currency rules before the first real payment.
+Expected: both league rows exist with their respective catalog sizes; all clubs have a latest price; `anon_can_trade` is false and `authenticated_can_trade` is true. If a function-signature lookup errors, report the exact error rather than changing grants.
 
-## 7. Open decisions
-- Data API: API-Football or another provider? Needed by Phase 5.
-- Fantasy league design (six questions in `HANDOFF.md`, section 9).
-- Account reset policy when a league's valuations change.
-- Domain and logo.
-- WSL: how the app describes real clubs' results and identities (lawyer, Phase 3).
+**Hosted safety:** the owner applies SQL in Supabase. Do not share `.env`, keys, passwords, or `service_role` credentials. No hosted database changes are part of this roadmap.
+
+## Delivered locally
+
+- Supabase schema, RLS, virtual wallets, append-only ledger/trades, atomic trades, price ticks, history, snapshots, and concurrency coverage.
+- Market catalog and migrations for NWSL, WSL, Damallsvenskan, Liga F, France, Liga MX, Brazil, Australia, Germany, and Italy.
+- Portfolios, trade history, watchlists, profile, CSV export, standings/market screens, price charts, and conditional price-trigger orders.
+- Stream league indices and a Feature Store preview; checkout remains disabled.
+- Admin market/economy dashboard, audited market pauses, and wallet corrections. Valuations remain owner-managed and read-only.
+- Local security mitigations for verified trading and public club-column access.
+
+## Remaining before a broader public launch
+
+- [ ] Add and publish Terms and Privacy pages; complete owner/legal review of trademarks, real-world league/player data, and non-affiliation language.
+- [ ] Confirm support, monitoring, incident response, and feedback handling for users.
+- [ ] Decide whether a licensed live football-data provider is in scope. No live standings/results ingestion is connected; do not describe the simulated market as driven by live match results.
+- [ ] Review source/provenance and missing-value handling for all visible club facts.
+- [ ] Consider a limited closed beta before wider promotion.
+
+## Deferred until after launch decision
+
+- Licensed live match, fixture, and standings ingestion.
+- Fantasy/private leagues, tournaments, leaderboards, and player markets.
+- Paid features or Stripe checkout. These require explicit owner approval, legal/provider review, and must remain non-redeemable; no cash-out, gift cards, crypto, KYC, or bank linking.
+
+## Product and data guardrails
+
+- Follow [AGENTS.md](./AGENTS.md) and [docs/PROJECT_RULES.md](./docs/PROJECT_RULES.md).
+- Keep the product free-to-play with virtual currency; never imply investment, guaranteed gains, or real-money value.
+- Valuations are owner inputs, never formulas. Unknown values stay null and display as “n/a”; do not invent facts.
+- UI shows ticker and place label, never official club names/logos or long-run anchor prices.
+- Never edit an existing migration. Test locally and add a new migration for future database changes.
+- Never read `.env` or use the hosted `service_role` key. Hosted database work stays owner-controlled.
+
+## Later roadmap
+
+1. **Production readiness:** finish the go-live checklist and record owner-confirmed production results.
+2. **Closed beta:** gather structured feedback, monitor errors, and tune simulated market mechanics based on usage.
+3. **Live football data:** select and license a source, implement server-side ingestion with provenance/error reporting, and only then connect approved results to the market.
+4. **Fantasy and monetization:** make product/legal decisions after beta; implement only explicitly approved features under the guardrails above.

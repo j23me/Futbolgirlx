@@ -55,10 +55,48 @@ const supabaseMock = vi.hoisted(() => {
         stadiumStatus: 'owned',
         stadiumOwner: 'Chelsea Pitch Owners / BlueCo',
       },
+    }, {
+      id: 'TORI',
+      league_id: 'SERIEA',
+      display_name: 'n/a',
+      city: 'n/a',
+      stadium: null,
+      capacity: null,
+      founded: null,
+      first_season: null,
+      valuation_usd: 110000000,
+      valuation_source: 'Futfex valuation',
+      float_shares: 10000000,
+      shares_held: 0,
+      base_anchor_price: 11,
+      initial_price: 11,
+      anchor_price: 11,
+      final_rank: null,
+      data: {},
+    }, {
+      id: 'MUNI',
+      league_id: 'BUND',
+      display_name: 'n/a',
+      city: 'n/a',
+      stadium: null,
+      capacity: null,
+      founded: null,
+      first_season: null,
+      valuation_usd: 220000000,
+      valuation_source: 'Futfex valuation',
+      float_shares: 10000000,
+      shares_held: 0,
+      base_anchor_price: 22,
+      initial_price: 22,
+      anchor_price: 22,
+      final_rank: null,
+      data: {},
     }],
     latest_prices: [
       { club_id: 'LA', price: 34, created_at: '2026-11-29T08:00:00Z' },
       { club_id: 'CHEL', price: 53, created_at: '2026-11-29T08:00:00Z' },
+      { club_id: 'TORI', price: 11, created_at: '2026-11-29T08:00:00Z' },
+      { club_id: 'MUNI', price: 22, created_at: '2026-11-29T08:00:00Z' },
     ],
     market_config: [
       { key: 'spread', value: 0.002 },
@@ -157,6 +195,18 @@ describe('Supabase integration', () => {
   beforeEach(() => {
     supabaseMock.reset();
     localStorage.clear();
+  });
+
+  it('maps hosted Serie A and Bundesliga league IDs to app league IDs', async () => {
+    const { app } = renderApp();
+
+    await waitFor(() => {
+      expect(app().getClub('TORI')?.leagueId).toBe('serie-a-fem');
+      expect(app().getClub('MUNI')?.leagueId).toBe('bundesliga-frauen');
+    });
+
+    expect(app().getClub('TORI')?.id).toBe('TORI');
+    expect(app().getClub('MUNI')?.id).toBe('MUNI');
   });
 
   it('executes a successful buy through the server and uses its returned values', async () => {

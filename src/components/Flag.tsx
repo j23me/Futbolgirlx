@@ -68,6 +68,14 @@ const flags: Record<CountryCode, React.ReactNode> = {
       <circle cx="30" cy="20" r="4" fill="#c60b1e" opacity="0.6" />
     </svg>
   ),
+  // Germany — horizontal black/red/gold tricolor
+  de: (
+    <svg viewBox="0 0 60 40" className="w-full h-full">
+      <rect width="60" height="13.333" fill="#000" />
+      <rect y="13.333" width="60" height="13.333" fill="#dd0000" />
+      <rect y="26.666" width="60" height="13.334" fill="#ffce00" />
+    </svg>
+  ),
   // France — blue, white and red vertical tricolor
   fr: (
     <svg viewBox="0 0 60 40" className="w-full h-full">
