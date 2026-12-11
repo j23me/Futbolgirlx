@@ -23,6 +23,9 @@ The League Market tab now includes the selected league's index and 24-hour chang
 - Under local `anon` role, `EXPLAIN ANALYZE` confirmed `price_ticks_club_time` index scans and returned 147 latest-price rows in 1.615 ms. Local results do not prove hosted query performance.
 - Lint passed with one existing Fast Refresh warning in `src/state/AppContext.tsx`.
 - Production build passed with the existing large-chunk warning. `npm run check:names` passed for 117 UI names.
+- Local expansion check: all eight new league rows and all 72 clubs match their CSV and TypeScript records; the local catalog has 219 unique valid tickers, and missing final ranks remain null.
+- After adding the expansion markets, all 25 standalone SQL tests passed. The concurrency suite passed with 400 trades, zero deadlocks, zero wallet reconciliation differences, and zero `shares_held` mismatches.
+- Frontend tests passed: 118 tests across 21 files. Typecheck passed; lint had zero errors and the existing Fast Refresh warning; production build passed with the existing large-chunk warning. `npm run check:names` reported no official names in UI source.
 
 These are local results only. They do not prove hosted configuration, production deployment, or live user flows.
 
@@ -95,27 +98,30 @@ Expected: both league rows exist with their respective catalog sizes; all clubs 
 - Admin market/economy dashboard, audited market pauses, and wallet corrections. Valuations remain owner-managed and read-only.
 - Local security mitigations for verified trading and public club-column access.
 
-## Next market expansion — owner-provided priority order
+## Market expansion — local implementation complete, owner application pending
 
-1. Eredivisie Vrouwen (Netherlands)
-2. WE League (Japan)
-3. Saudi Women's Premier League (Saudi Arabia)
-4. Toppserien (Norway)
-5. Belgian Women's Super League (Belgium)
-6. USL Super League (United States)
-7. Northern Super League (Canada)
-8. ÖFB Frauen-Bundesliga (Austria)
-9. WK League (South Korea; added to the queue by owner confirmation)
+The owner supplied current and completed-season tables for the eight markets below and approved the provisional per-club USD values recorded in [AGENTS.md](./AGENTS.md) and [docs/PROJECT_RULES.md](./docs/PROJECT_RULES.md). The owner's instruction is that all nine queued markets, including Eredivisie Vrouwen, should sit above Damallsvenskan; no additional relative league order is assumed. The values and league rows for these eight are now present locally in separate migrations with local SQL regression tests. **Do not apply these migrations to hosted Supabase; the owner applies them manually after local checks.**
 
-The owner says all nine queued leagues should be valued above Damallsvenskan, whose clubs are currently folding. The numbered list is the implementation queue, not a valuation ranking among these leagues. No numeric valuations have been supplied, so none are assigned here. Eredivisie Vrouwen standings have now been supplied; the other leagues still need their last completed regular-season table, current-season club list and movement/status, and owner-supplied valuation for every club. Then validate ticker uniqueness and add one migration plus local SQL regression coverage. Do not change hosted Supabase.
+1. WE League (Japan)
+2. Saudi Women's Premier League (Saudi Arabia)
+3. Toppserien (Norway)
+4. Belgian Women's Super League (Belgium)
+5. USL Super League (United States)
+6. Northern Super League (Canada)
+7. ÖFB Frauen-Bundesliga (Austria)
+8. WK League (South Korea)
 
-### Eredivisie Vrouwen — owner inputs received
+Position adjustments use only supplied final regular-season ranks. Ranks remain null where the final regular-season evidence was not supplied: all Belgian clubs (the supplied 2025–26 positions are from championship playoffs), USL clubs (the prior final regular-season table is not in the implementation inputs), Al-Taraji, Rapid Wien, and Südburgenland. The USL ranks need reconciliation from the owner's earlier table before any further data refresh; no rank is inferred here. Current table placements are stored separately and do not replace final ranks.
 
-- The owner supplied a 2025–26 final table for 12 clubs (22 matches) and a 2026–27 in-progress table for 10 clubs (11 matches each). Use final 2025–26 ranks for position adjustments; do not use the in-progress table as final ranking data.
-- The owner confirmed Hera United, Excelsior, and NAC Breda were relegated after 2025–26 during the reduction from 12 to 10 clubs. Hera United finished 10th and was automatically relegated; De Graafschap earned automatic promotion as 2025–26 Vrouwen Eerste Divisie overall champions. Use the actual 2026–27 league size of 10 for `club_count`, while retaining the last completed season's ranks for returning clubs.
-- De Graafschap has no prior Eredivisie rank because it was promoted; leave its `final_rank` null.
-- The owner wants Ajax and PSV valued above other Dutch clubs for brand reasons, but has not supplied exact valuations. Obtain owner valuations for all 10 current clubs before implementation; do not derive or fill in values.
-- NAC Breda is listed as 12th in the supplied final table, but its match-stat row is incomplete. Keep unavailable stats null if needed; do not invent them.
+The separate Eredivisie Vrouwen request remains unimplemented because the owner has not approved exact per-club values. Its 2025–26 and 2026–27 tables and the De Graafschap/Hera United promotion-relegation correction are recorded in the conversation; do not invent the missing valuation set.
+
+## Market expansion — implementation tracking
+
+- [x] Finish app data integration, migrations, and one focused local SQL test per approved market.
+- [x] Verify all new tickers against the full existing club catalog and validate static data against the CSV source register.
+- [x] Run the required frontend and local SQL/concurrency checks.
+- [ ] Owner applies the migrations to hosted Supabase in filename order after local checks pass.
+- [ ] Owner confirms hosted counts/prices and verifies each new market in the app.
 
 ### Preliminary brand-halo research leads — not verified market data
 
@@ -147,7 +153,7 @@ The user-shared summary highlights Ajax, PSV, Feyenoord; Al-Nassr, Al-Hilal, Al-
 ## Later roadmap
 
 1. **Production readiness:** finish the go-live checklist and record owner-confirmed production results.
-2. **Market expansion:** add the nine owner-prioritized leagues above, one at a time after the required owner data is supplied.
+2. **Market expansion:** finish the eight approved local markets above; obtain exact owner-approved valuations for Eredivisie Vrouwen before implementing it.
 3. **Closed beta:** gather structured feedback, monitor errors, and tune simulated market mechanics based on usage.
 4. **Live football data:** select and license a source, implement server-side ingestion with provenance/error reporting, and only then connect approved results to the market.
 5. **Fantasy and monetization:** make product/legal decisions after beta; implement only explicitly approved features under the guardrails above.

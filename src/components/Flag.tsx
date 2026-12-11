@@ -114,6 +114,48 @@ const flags: Record<CountryCode, React.ReactNode> = {
       <path d="M30 9 L32 16 L39 14 L35 20 L39 26 L32 24 L30 31 L28 24 L21 26 L25 20 L21 14 L28 16 Z" fill="#ff0000" />
     </svg>
   ),
+  jp: (
+    <svg viewBox="0 0 60 40" className="w-full h-full">
+      <rect width="60" height="40" fill="#fff" />
+      <circle cx="30" cy="20" r="10" fill="#bc002d" />
+    </svg>
+  ),
+  sa: (
+    <svg viewBox="0 0 60 40" className="w-full h-full">
+      <rect width="60" height="40" fill="#006c35" />
+      <path d="M12 25 H48" stroke="#fff" strokeWidth="2" />
+      <path d="M17 28 L46 28" stroke="#fff" strokeWidth="1.5" />
+    </svg>
+  ),
+  no: (
+    <svg viewBox="0 0 60 40" className="w-full h-full">
+      <rect width="60" height="40" fill="#ba0c2f" />
+      <path d="M18 0 V40 M0 20 H60" stroke="#fff" strokeWidth="10" />
+      <path d="M18 0 V40 M0 20 H60" stroke="#00205b" strokeWidth="5" />
+    </svg>
+  ),
+  be: (
+    <svg viewBox="0 0 60 40" className="w-full h-full">
+      <rect width="20" height="40" fill="#000" />
+      <rect x="20" width="20" height="40" fill="#fae042" />
+      <rect x="40" width="20" height="40" fill="#ed2939" />
+    </svg>
+  ),
+  at: (
+    <svg viewBox="0 0 60 40" className="w-full h-full">
+      <rect width="60" height="13.333" fill="#ed2939" />
+      <rect y="13.333" width="60" height="13.334" fill="#fff" />
+      <rect y="26.667" width="60" height="13.333" fill="#ed2939" />
+    </svg>
+  ),
+  kr: (
+    <svg viewBox="0 0 60 40" className="w-full h-full">
+      <rect width="60" height="40" fill="#fff" />
+      <path d="M30 11 A9 9 0 0 1 30 29 A4.5 4.5 0 0 0 30 20 A4.5 4.5 0 0 1 30 11" fill="#cd2e3a" />
+      <path d="M30 29 A9 9 0 0 1 30 11 A4.5 4.5 0 0 0 30 20 A4.5 4.5 0 0 1 30 29" fill="#0047a0" />
+      <path d="M8 9 L16 13 M8 13 L16 17 M44 23 L52 27 M44 27 L52 31" stroke="#111" strokeWidth="1.8" />
+    </svg>
+  ),
   // Europe — EU flag, blue with circle of stars
   eu: (
     <svg viewBox="0 0 60 40" className="w-full h-full">

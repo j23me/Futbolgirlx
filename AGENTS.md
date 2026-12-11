@@ -85,6 +85,8 @@ Note: if a league has more clubs than ranked clubs (for example Sweden: 14 clubs
 | 12 | `20261204000002_damallsvenskan_stadium_capacity.sql` | **Not requested by the owner. Review every value and its source before applying.** |
 | 13 | `20261204000003_rename_wsl_tickers.sql` | WSL tickers → CHEL, ARS, MANB, MANR, TOT, LIV, AST, EVE, WHM, BRTN, BIRM, CRYS, LCL, CHAR |
 
+The eight owner-approved expansion markets are added by the later local migrations `20261212000001_we_league_market.sql` through `20261212000008_wk_league_market.sql`, in the league order listed in the roadmap. The list above is not exhaustive; inspect `supabase/migrations` for the full current filename order.
+
 **Hosted status (owner-reported 9 Dec 2026):** The owner reports having run the pending migrations in hosted Supabase. Exact applied versions, league data, and cron status have not been independently verified; do not query the hosted project. Update this line only from owner confirmation.
 
 ### Pattern for adding a league (one new migration per league)
@@ -101,6 +103,7 @@ Note: if a league has more clubs than ranked clubs (for example Sweden: 14 clubs
 ### Where valuation data lives (keep these in sync; a fresh reset must match)
 
 - `data/*.csv` (club, ticker, valuation, final_rank, status, season label)
+- `data/expansion_markets_2026-12-11.csv` (owner-approved values, supplied final/current standings, provenance, and explicit missing ranks for these eight markets)
 - League data files in `src/data/` (`nwslData.ts`, `damallsvenskanData.ts`, `wslData.ts`, one per league)
 - `supabase/seed.sql` (NWSL, generated from `src/data/futbolx_data.json`; regenerate, never hand-edit)
 - The league migration (all other leagues)
@@ -125,6 +128,21 @@ Changing a valuation = change all four, plus a new migration if the club is alre
 
 Reasoning: clubs backed by men's football are worth more; Brazil and Australia sit slightly above Sweden because their clubs are not under the same sponsor and weather pressure; within a league the spread is about 3–4×, except the four stand-outs.
 
+The owner approved provisional values on 11 December 2026 for eight additional markets. All are above Damallsvenskan; no relative league order is assigned among them:
+
+| League | Range (USD M) |
+|---|---:|
+| WE League | 40–100 |
+| Saudi Women's Premier League | 75–260 |
+| Toppserien | 40–75 |
+| Belgian Women's Super League | 40–85 |
+| USL Super League | 55–90 |
+| Northern Super League | 55–90 |
+| ÖFB Frauen-Bundesliga | 40–90 |
+| WK League | 40–80 |
+
+Eredivisie Vrouwen is also intended to sit above Damallsvenskan, but its per-club values remain unapproved and must stay out of the register, source data, and migrations.
+
 ## 7. Owner valuation register ($M; ticker, value)
 
 Valuation = value × 1,000,000 USD. Starting price = value / 10.
@@ -134,6 +152,22 @@ Valuation = value × 1,000,000 USD. Starting price = value / 10.
 **WSL (set):** CHEL 500, ARS 480, MANB 450, MANR 440, TOT 340, LIV 300, AST 290, EVE 270, WHM 250, BRTN 240, BIRM 200, CRYS 190, LCL 180, CHAR 170.
 
 **Damallsvenskan (set):** HIS 35, HAM 33, MAL 30, ROS 28, SOL 24, DJU 22, KRI 22, GOT 20, PIT 19, VIT 18, BRO 17, BRS 15, ESK 14, NOR 13.
+
+**WE League (owner-approved provisional values, 11 Dec 2026):** URAW 100, TVER 95, CERZ 90, INAC 85, SANF 75, OMIY 70, JEF 65, VEGA 60, NOJI 55, ALBN 50, CHIF 45, NAGN 40.
+
+**Saudi Women's Premier League (owner-approved provisional values, 11 Dec 2026):** NASR 260, HILA 240, ITTI 220, AHLI 210, QADS 160, ULA 140, NEOM 130, TARA 75.
+
+**Toppserien (owner-approved provisional values, 11 Dec 2026):** BRAN 75, ROSB 65, VLER 60, AAFK 55, LYN 50, STAB 48, HAUG 46, HONE 43, MOLD 42, LSK 41, ROA 40, BODO 40.
+
+**Belgian Women's Super League (owner-approved provisional values, 11 Dec 2026):** ANDR 85, BRUG 80, LEUV 75, GENK 60, STAN 55, RAAL 50, GENT 45, ZULT 40.
+
+**USL Super League (owner-approved provisional values, 11 Dec 2026):** CARS 90, DCPO 85, JAX 80, BKLY 75, DALL 75, LEX 70, TBSU 60, FTLU 55.
+
+**Northern Super League (owner-approved provisional values, 11 Dec 2026):** TORO 90, MTLR 85, VANC 80, OTTA 70, CALG 60, HALI 55.
+
+**ÖFB Frauen-Bundesliga (owner-approved provisional values, 11 Dec 2026):** SALZ 90, AUWI 85, STPL 80, STUR 75, VIEN 60, RAPI 58, LASK 55, ALTA 50, KLEI 45, SUED 40.
+
+**WK League (owner-approved provisional values, 11 Dec 2026):** SUWO 80, INHY 75, GYKH 75, HWKS 70, SANM 55, SEOUL 55, SEJO 50, GANG 40.
 
 **Liga F (planned):** BARC 900, MADR 600, ATLM 180, BILB 110, SANS 100, VALE 90, SEV 85, ESPY 75, GRAN 70, TEN 65, CORU 65, MCFF 60, ALAV 60, BADA 55, EIB 55, LOGR 50.
 

@@ -4,10 +4,14 @@
 export type LeagueId =
   | 'nwsl' | 'wsl' | 'uwcl' | 'liga-mx-femenil' | 'nwsl2'
   | 'damallsvenskan' | 'serie-a-fem' | 'liga-bpi' | 'liga-f' | 'premiere-ligue' | 'brasil'
-  | 'a-league-women' | 'bundesliga-frauen' | 'usl-w' | 'nsl';
+  | 'a-league-women' | 'bundesliga-frauen' | 'usl-w' | 'nsl'
+  | 'we-league' | 'saudi-wpl' | 'toppserien' | 'belgian-wsl'
+  | 'usl-super-league' | 'oefb-frauen-bundesliga' | 'wk-league';
 
 /** ISO 3166-1 alpha-2 country code, used to render flags. */
-export type CountryCode = 'us' | 'gb' | 'mx' | 'se' | 'it' | 'pt' | 'es' | 'de' | 'fr' | 'br' | 'au' | 'ca' | 'eu';
+export type CountryCode =
+  | 'us' | 'gb' | 'mx' | 'se' | 'it' | 'pt' | 'es' | 'de' | 'fr' | 'br' | 'au' | 'ca' | 'eu'
+  | 'jp' | 'sa' | 'no' | 'be' | 'at' | 'kr';
 
 /** Whether a league's most recent season is still in progress. */
 export type SeasonStatus = 'live' | 'finished' | 'upcoming';

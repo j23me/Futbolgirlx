@@ -1,0 +1,73 @@
+club_id,league_id,club_name,valuation_usd,final_rank,current_rank,played,wins,draws,losses,goals_for,goals_against,points,rank_season,current_season,table_source,valuation_source,as_of_date
+URAW,WELEAGUE,Urawa Red Diamonds Ladies,100000000,2,1,11,8,1,2,21,7,25,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+TVER,WELEAGUE,Nippon TV Tokyo Verdy Beleza,95000000,3,2,11,8,0,3,28,15,24,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+CERZ,WELEAGUE,Cerezo Osaka Yanmar Ladies,90000000,10,3,11,5,5,1,22,13,20,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+INAC,WELEAGUE,INAC Kobe Leonessa,85000000,1,7,11,4,2,5,16,25,14,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+SANF,WELEAGUE,Sanfrecce Hiroshima Regina,75000000,4,4,11,6,0,5,15,13,18,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+OMIY,WELEAGUE,RB Omiya Ardija Women,70000000,7,8,11,4,1,6,12,13,13,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+JEF,WELEAGUE,JEF United Chiba Ladies,65000000,9,5,11,5,1,5,11,12,16,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+VEGA,WELEAGUE,Vegalta Sendai Ladies,60000000,5,9,11,4,1,6,15,19,13,2025-26,2026-27,WE League official standings; name maps to Mynavi Sendai in 2025,Futfex valuation,2026-12-11
+NOJI,WELEAGUE,Nojima Stella Kanagawa Sagamihara,55000000,8,6,11,4,4,3,10,13,16,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+ALBN,WELEAGUE,Albirex Niigata Ladies,50000000,6,12,11,2,2,7,7,13,8,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+CHIF,WELEAGUE,Chifure AS Elfen Saitama,45000000,11,11,11,3,1,7,9,17,10,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+NAGN,WELEAGUE,AC Nagano Parceiro Ladies,40000000,12,10,11,2,4,5,8,14,10,2025-26,2026-27,WE League official standings,Futfex valuation,2026-12-11
+NASR,SAUDIWPL,Al-Nassr,260000000,1,1,8,7,0,1,22,9,21,2025-26,2026-27,Owner-supplied table; source notes cite Wikipedia and Soccerway,Futfex valuation,2026-12-11
+HILA,SAUDIWPL,Al-Hilal,240000000,5,4,7,4,1,2,26,8,13,2025-26,2026-27,Owner-supplied table; source notes cite Wikipedia and Soccerway,Futfex valuation,2026-12-11
+ITTI,SAUDIWPL,Al-Ittihad,220000000,3,3,7,5,1,1,22,8,16,2025-26,2026-27,Owner-supplied table; source notes cite Wikipedia and Soccerway,Futfex valuation,2026-12-11
+AHLI,SAUDIWPL,Al-Ahli,210000000,2,7,7,1,1,5,6,33,4,2025-26,2026-27,Owner-supplied table; source notes cite Wikipedia and Soccerway,Futfex valuation,2026-12-11
+QADS,SAUDIWPL,Al-Qadsiah,160000000,4,2,7,5,1,1,31,4,16,2025-26,2026-27,Owner-supplied table; source notes cite Wikipedia and Soccerway,Futfex valuation,2026-12-11
+ULA,SAUDIWPL,Al-Ula,140000000,6,5,7,3,0,4,15,13,9,2025-26,2026-27,Owner-supplied table; source notes cite Wikipedia and Soccerway,Futfex valuation,2026-12-11
+NEOM,SAUDIWPL,NEOM SC,130000000,7,6,8,1,2,5,9,22,5,2025-26,2026-27,Owner-supplied table; source notes cite Wikipedia and Soccerway,Futfex valuation,2026-12-11
+TARA,SAUDIWPL,Al-Taraji,75000000,,8,7,0,0,7,7,41,0,2025-26,2026-27,Owner-supplied table; prior-season rank not supplied,Futfex valuation,2026-12-11
+BRAN,TOPP,SK Brann Kvinner,75000000,1,1,22,18,3,1,62,8,57,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+AAFK,TOPP,AaFK Kvinner,55000000,2,2,22,16,2,4,48,21,50,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+ROSB,TOPP,Rosenborg BK Kvinner,65000000,3,3,22,14,6,2,44,21,48,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+VLER,TOPP,Vålerenga Damer,60000000,4,4,22,14,2,6,55,26,44,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+LYN,TOPP,Lyn Fotball,50000000,5,5,22,10,5,7,43,32,35,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+STAB,TOPP,Stabæk Fotball,48000000,6,6,22,9,3,10,39,26,30,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+HAUG,TOPP,FK Haugesund,46000000,7,7,22,8,3,11,30,46,27,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+HONE,TOPP,Hønefoss BK,43000000,8,8,22,6,5,11,19,33,23,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+MOLD,TOPP,Molde FK Women,42000000,9,9,22,6,3,13,27,43,21,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+ROA,TOPP,Røa IL,40000000,10,10,22,4,5,13,20,46,17,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+LSK,TOPP,LSK Kvinner FK,41000000,11,11,22,4,4,14,26,46,16,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+BODO,TOPP,FK Bodø/Glimt Kvinner,40000000,12,12,22,1,3,18,14,79,6,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
+ANDR,BELG,RSC Anderlecht,85000000,,1,9,8,0,1,23,5,24,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
+BRUG,BELG,Club YLA (Club Brugge),80000000,,2,9,6,3,0,20,7,21,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
+GENK,BELG,KRC Genk Ladies,60000000,,3,10,5,2,3,12,10,17,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
+RAAL,BELG,Les Louviéroises (RAAL),50000000,,4,10,4,4,2,14,9,16,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
+LEUV,BELG,Oud-Heverlee Leuven,75000000,,5,10,3,5,2,20,9,14,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
+STAN,BELG,Standard Femina,55000000,,6,10,4,0,6,11,24,12,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
+ZULT,BELG,Zulte Waregem,40000000,,7,10,1,0,9,9,21,3,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
+GENT,BELG,KAA Gent Ladies,45000000,,8,10,1,0,9,6,30,3,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
+CARS,USLSL,Carolina Ascent FC,90000000,,1,14,9,3,2,23,9,30,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
+DCPO,USLSL,DC Power FC,85000000,,2,14,8,3,3,23,12,27,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
+JAX,USLSL,Sporting JAX,80000000,,3,14,6,6,2,28,20,24,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
+LEX,USLSL,Lexington SC,70000000,,4,14,7,2,5,24,13,23,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
+DALL,USLSL,Dallas Trinity FC,75000000,,5,14,5,3,6,15,19,18,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
+TBSU,USLSL,Tampa Bay Sun FC,60000000,,6,14,3,4,7,13,19,13,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
+BKLY,USLSL,Brooklyn FC,75000000,,7,14,3,3,8,13,29,12,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
+FTLU,USLSL,Fort Lauderdale United FC,55000000,,8,14,2,2,10,7,25,8,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
+MTLR,NSL,Montreal Roses FC,85000000,1,1,25,12,9,4,43,27,45,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
+OTTA,NSL,Ottawa Rapid FC,70000000,2,2,25,12,4,9,49,44,40,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
+TORO,NSL,AFC Toronto,90000000,3,3,25,10,9,6,38,24,39,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
+VANC,NSL,Vancouver Rise FC,80000000,4,4,25,9,12,4,47,55,31,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
+HALI,NSL,Halifax Tides FC,55000000,5,5,25,7,8,10,24,24,29,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
+CALG,NSL,Calgary Wild FC,60000000,6,6,25,5,6,14,28,55,21,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
+SALZ,OEFBF,FC Red Bull Salzburg,90000000,4,4,13,6,1,6,16,17,19,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
+AUWI,OEFBF,FK Austria Wien,85000000,1,2,13,10,2,1,37,3,32,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
+STPL,OEFBF,SKN St. Pölten,80000000,2,1,14,12,1,1,41,7,37,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
+STUR,OEFBF,SK Sturm Graz,75000000,3,3,14,10,2,2,35,11,32,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
+VIEN,OEFBF,First Vienna FC 1894,60000000,6,6,14,3,6,5,21,28,15,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
+RAPI,OEFBF,SK Rapid Wien,58000000,,7,14,3,5,6,16,27,14,2025-26,2026-27,Owner-supplied table; absent from prior-season table,Futfex valuation,2026-12-11
+LASK,OEFBF,LASK,55000000,7,8,14,4,2,8,13,25,14,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
+ALTA,OEFBF,SCR Altach,50000000,5,5,14,5,3,6,22,27,18,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
+KLEI,OEFBF,Union Kleinmünchen / BW Linz,45000000,9,9,14,2,1,11,11,40,7,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
+SUED,OEFBF,FC Südburgenland,40000000,,10,14,1,3,10,8,35,6,2025-26,2026-27,Owner-supplied table; absent from prior-season table,Futfex valuation,2026-12-11
+SUWO,WK,Suwon FC Women,80000000,1,1,28,20,2,6,61,24,62,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11
+HWKS,WK,Hwacheon KSPO,70000000,2,2,28,15,10,3,39,14,55,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11
+GYKH,WK,Gyeongju KHNP WFC,75000000,3,3,28,11,7,10,43,33,40,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11
+SANM,WK,Sangmu Women's Football Club,55000000,4,4,28,12,3,13,30,34,39,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11
+SEOUL,WK,Seoul City,55000000,5,5,28,11,4,13,25,38,37,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11
+SEJO,WK,Sejong Sportstoto,50000000,6,6,28,10,6,12,27,34,36,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11
+INHY,WK,Incheon Hyundai Steel,75000000,7,7,28,7,6,15,23,42,27,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11
+GANG,WK,Gangjin SWANS WFC,40000000,8,8,28,4,6,18,23,52,18,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11

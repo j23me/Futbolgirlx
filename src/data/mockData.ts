@@ -7,6 +7,14 @@ import { PREMIERE_LIGUE_CLUBS } from './premiereLigueData';
 import { LIGAMX_CLUBS } from './ligamxData';
 import { BRASIL_CLUBS } from './brasilData';
 import { ALEAGUE_CLUBS } from './aleagueData';
+import { WE_LEAGUE_CLUBS } from './weLeagueData';
+import { SAUDI_WPL_CLUBS } from './saudiWplData';
+import { TOPPSERIEN_CLUBS } from './toppserienData';
+import { BELGIAN_SUPER_LEAGUE_CLUBS } from './belgianSuperLeagueData';
+import { USL_SUPER_LEAGUE_CLUBS } from './uslSuperLeagueData';
+import { NSL_CLUBS } from './nslData';
+import { OEFB_FRAUEN_CLUBS } from './oefbFrauenData';
+import { WK_LEAGUE_CLUBS } from './wkLeagueData';
 
 const leagueDefinitions: League[] = [
   { id: 'nwsl', name: 'National Women\u2019s Soccer League', shortName: 'NWSL', country: 'United States', countryCode: 'us', active: true, seasonStatus: 'live', blurb: 'The top flight of women\u2019s professional soccer in the United States.', accent: '#ec4899' },
@@ -21,10 +29,17 @@ const leagueDefinitions: League[] = [
   { id: 'premiere-ligue', name: 'Première Ligue', shortName: 'PREMIÈRE LIGUE', country: 'France', countryCode: 'fr', active: true, seasonStatus: 'live', blurb: 'France\u2019s top women\u2019s division.', accent: '#1d4ed8' },
   { id: 'a-league-women', name: 'A-League Women', shortName: 'A-LEAGUE W', country: 'Australia', countryCode: 'au', active: true, seasonStatus: 'live', blurb: 'Australia\u2019s top women\u2019s professional league.', accent: '#22c55e' },
   { id: 'usl-w', name: 'USL W League', shortName: 'USL W', country: 'United States', countryCode: 'us', active: false, seasonStatus: 'finished', blurb: 'USL\u2019s pre-professional women\u2019s league.', accent: '#db2777' },
-  { id: 'nsl', name: 'Northern Super League', shortName: 'NSL', country: 'Canada', countryCode: 'ca', active: false, seasonStatus: 'finished', blurb: 'Canada\u2019s top-tier women\u2019s pro league.', accent: '#be185d' },
+  { id: 'nsl', name: 'Northern Super League', shortName: 'NSL', country: 'Canada', countryCode: 'ca', active: true, seasonStatus: 'finished', blurb: 'Canada\u2019s top-tier women\u2019s pro league.', accent: '#be185d' },
+  { id: 'we-league', name: 'WE League', shortName: 'WE LEAGUE', country: 'Japan', countryCode: 'jp', active: true, seasonStatus: 'live', blurb: 'Japan\u2019s top-tier women\u2019s professional league.', accent: '#b91c1c' },
+  { id: 'saudi-wpl', name: 'Saudi Women\u2019s Premier League', shortName: 'SAUDI WPL', country: 'Saudi Arabia', countryCode: 'sa', active: true, seasonStatus: 'live', blurb: 'Saudi Arabia\u2019s top women\u2019s league.', accent: '#166534' },
+  { id: 'toppserien', name: 'Toppserien', shortName: 'TOPPSERIEN', country: 'Norway', countryCode: 'no', active: true, seasonStatus: 'finished', blurb: 'Norway\u2019s top women\u2019s division.', accent: '#dc2626' },
+  { id: 'belgian-wsl', name: 'Belgian Women\u2019s Super League', shortName: 'BELGIAN WSL', country: 'Belgium', countryCode: 'be', active: true, seasonStatus: 'live', blurb: 'Belgium\u2019s top women\u2019s league.', accent: '#eab308' },
+  { id: 'usl-super-league', name: 'USL Super League', shortName: 'USL SUPER LEAGUE', country: 'United States', countryCode: 'us', active: true, seasonStatus: 'live', blurb: 'A professional women\u2019s league in the United States.', accent: '#db2777' },
+  { id: 'oefb-frauen-bundesliga', name: '\u00d6FB Frauen-Bundesliga', shortName: '\u00d6FB FRAUEN', country: 'Austria', countryCode: 'at', active: true, seasonStatus: 'live', blurb: 'Austria\u2019s top women\u2019s division.', accent: '#dc2626' },
+  { id: 'wk-league', name: 'WK League', shortName: 'WK LEAGUE', country: 'South Korea', countryCode: 'kr', active: true, seasonStatus: 'finished', blurb: 'South Korea\u2019s top women\u2019s league.', accent: '#1d4ed8' },
 ];
 
-export const MOCK_CLUBS: Club[] = [...NWSL_CLUBS, ...WSL_CLUBS, ...DAMALLSVENSKAN_CLUBS, ...LIGAF_CLUBS, ...PREMIERE_LIGUE_CLUBS, ...LIGAMX_CLUBS, ...BRASIL_CLUBS, ...ALEAGUE_CLUBS];
+export const MOCK_CLUBS: Club[] = [...NWSL_CLUBS, ...WSL_CLUBS, ...DAMALLSVENSKAN_CLUBS, ...LIGAF_CLUBS, ...PREMIERE_LIGUE_CLUBS, ...LIGAMX_CLUBS, ...BRASIL_CLUBS, ...ALEAGUE_CLUBS, ...WE_LEAGUE_CLUBS, ...SAUDI_WPL_CLUBS, ...TOPPSERIEN_CLUBS, ...BELGIAN_SUPER_LEAGUE_CLUBS, ...USL_SUPER_LEAGUE_CLUBS, ...NSL_CLUBS, ...OEFB_FRAUEN_CLUBS, ...WK_LEAGUE_CLUBS];
 export function leaguesForClubLeagueIds(leagueIds: Iterable<string>): League[] {
   const availableLeagueIds = new Set(leagueIds);
   return leagueDefinitions.filter((league) => availableLeagueIds.has(league.id));
@@ -40,6 +55,14 @@ export const MOCK_CLUBS_BY_ID: Record<string, Club> = {
   ...Object.fromEntries(LIGAMX_CLUBS.map((club) => [club.id, club])),
   ...Object.fromEntries(BRASIL_CLUBS.map((club) => [club.id, club])),
   ...Object.fromEntries(ALEAGUE_CLUBS.map((club) => [club.id, club])),
+  ...Object.fromEntries(WE_LEAGUE_CLUBS.map((club) => [club.id, club])),
+  ...Object.fromEntries(SAUDI_WPL_CLUBS.map((club) => [club.id, club])),
+  ...Object.fromEntries(TOPPSERIEN_CLUBS.map((club) => [club.id, club])),
+  ...Object.fromEntries(BELGIAN_SUPER_LEAGUE_CLUBS.map((club) => [club.id, club])),
+  ...Object.fromEntries(USL_SUPER_LEAGUE_CLUBS.map((club) => [club.id, club])),
+  ...Object.fromEntries(NSL_CLUBS.map((club) => [club.id, club])),
+  ...Object.fromEntries(OEFB_FRAUEN_CLUBS.map((club) => [club.id, club])),
+  ...Object.fromEntries(WK_LEAGUE_CLUBS.map((club) => [club.id, club])),
 };
 
 export const MOCK_PLAYERS: Player[] = [];

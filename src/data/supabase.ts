@@ -3,6 +3,24 @@ import { getSupabaseClient } from '../lib/supabase';
 import type { FeatureInterestKey } from './featureStore';
 import type { Club, Holding, Portfolio, PriceOrderRecord, PriceOrderType, PricePoint, TradeRecord } from '../types';
 
+const SUPABASE_LEAGUE_IDS: Partial<Record<string, Club['leagueId']>> = {
+  PREMIERE: 'premiere-ligue',
+  WELEAGUE: 'we-league',
+  SAUDIWPL: 'saudi-wpl',
+  TOPP: 'toppserien',
+  BELG: 'belgian-wsl',
+  USLSL: 'usl-super-league',
+  NSL: 'nsl',
+  OEFBF: 'oefb-frauen-bundesliga',
+  WK: 'wk-league',
+  LIGAF: 'liga-f',
+  LIGAMX: 'liga-mx-femenil',
+  BRASIL: 'brasil',
+  AUSW: 'a-league-women',
+  SERIEA: 'serie-a-fem',
+  BUND: 'bundesliga-frauen',
+};
+
 export type PriceHistoryRange = '1D' | '1W' | '1M' | '3M' | 'ALL';
 export type PortfolioHistoryRange = '1W' | '1M' | '3M' | 'ALL';
 export type TradeSideFilter = 'buy' | 'sell';
@@ -470,21 +488,8 @@ export async function fetchClubsWithLatestPrices(): Promise<Club[]> {
       displayName: row.display_name,
       shortName: row.id,
       abbr: row.id,
-      leagueId: row.league_id === 'PREMIERE'
-        ? 'premiere-ligue'
-        : row.league_id === 'LIGAF'
-          ? 'liga-f'
-          : row.league_id === 'LIGAMX'
-            ? 'liga-mx-femenil'
-            : row.league_id === 'BRASIL'
-              ? 'brasil'
-              : row.league_id === 'AUSW'
-                ? 'a-league-women'
-                : row.league_id === 'SERIEA'
-                  ? 'serie-a-fem'
-                  : row.league_id === 'BUND'
-                    ? 'bundesliga-frauen'
-                    : row.league_id.toLowerCase() as Club['leagueId'],
+      leagueId: SUPABASE_LEAGUE_IDS[row.league_id]
+        ?? row.league_id.toLowerCase() as Club['leagueId'],
       city: row.city ?? base?.city ?? 'n/a',
       stadium: row.stadium ?? base?.stadium ?? 'n/a',
       stadiumCapacity: row.capacity ?? base?.stadiumCapacity ?? null,

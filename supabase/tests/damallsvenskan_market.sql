@@ -65,8 +65,8 @@ begin
   end if;
 
   select count(*) into v_count from public.clubs;
-  if v_count <> 147 then
-    raise exception 'Expected 147 clubs across seeded leagues, got %', v_count;
+  if v_count <> 219 then
+    raise exception 'Expected 219 clubs across seeded leagues, got %', v_count;
   end if;
   if exists (select 1 from public.clubs where id !~ '^[A-Z0-9]{2,5}$') then
     raise exception 'A club ticker does not match the required format';
