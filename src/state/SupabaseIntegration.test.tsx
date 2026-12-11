@@ -1,6 +1,6 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MOCK_CLUBS_BY_ID } from '../data/mockData';
 import { AppProvider, useApp } from './AppContext';
 import { AuthProvider, useAuth } from './AuthContext';
@@ -116,6 +116,8 @@ const supabaseMock = vi.hoisted(() => {
   const selectedFields: string[] = [];
   const rpc = vi.fn(async () => rpcResult);
   const signInWithOAuth = vi.fn(async () => ({ data: { provider: 'github', url: null }, error: null }));
+  const signUp = vi.fn(async () => ({ data: { session: null }, error: null }));
+  const resend = vi.fn(async () => ({ data: {}, error: null }));
   let authSession: { user: { id: string; email: string } } | null = null;
 
   function query(table: string) {
@@ -154,12 +156,16 @@ const supabaseMock = vi.hoisted(() => {
   return {
     selectedFields,
     signInWithOAuth,
+    signUp,
+    resend,
     client: {
       from: (table: string) => query(table),
       rpc,
       channel: () => channel,
       removeChannel: async () => 'ok',
       auth: {
+        signUp,
+        resend,
         signInWithOAuth,
         onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
         getSession: async () => ({ data: { session: authSession }, error: null }),
@@ -177,6 +183,8 @@ const supabaseMock = vi.hoisted(() => {
       selectedFields.length = 0;
       rpc.mockClear();
       signInWithOAuth.mockClear();
+      signUp.mockClear();
+      resend.mockClear();
     },
   };
 });
@@ -198,6 +206,8 @@ function renderApp(children?: ReactNode) {
 }
 
 describe('Supabase integration', () => {
+  afterEach(cleanup);
+
   beforeEach(() => {
     supabaseMock.reset();
     localStorage.clear();
@@ -299,6 +309,33 @@ describe('Supabase integration', () => {
       p_club: 'CHEL',
       p_side: 'buy',
       p_qty: 1,
+    });
+  });
+
+  it('replaces the sign-up form with email verification instructions', async () => {
+    renderApp(<AuthScreen />);
+    fireEvent.click(await screen.findByRole('button', { name: 'New here? Create an account' }));
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'new-trader@example.test' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'secure-password' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+
+    expect(await screen.findByRole('heading', { name: 'Check your email' })).toBeTruthy();
+    expect(screen.getByRole('status').textContent).toContain('new-trader@example.test');
+    expect(screen.getByRole('status').textContent).not.toContain('We sent');
+    expect(screen.queryByLabelText('Email')).toBeNull();
+    expect(screen.queryByLabelText('Password')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Resend verification email' }));
+    await waitFor(() => {
+      expect(supabaseMock.resend).toHaveBeenCalledWith({
+        type: 'signup',
+        email: 'new-trader@example.test',
+      });
+    });
+    expect(await screen.findByText(/A new verification email was requested/)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Return to sign in' })).toBeTruthy();
+    expect(supabaseMock.signUp).toHaveBeenCalledWith({
+      email: 'new-trader@example.test',
+      password: 'secure-password',
     });
   });
 

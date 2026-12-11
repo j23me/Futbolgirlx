@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Github, LogOut, UserRound } from 'lucide-react';
+import { Github, LogOut, MailCheck, UserRound } from 'lucide-react';
 import { USE_SUPABASE } from '../config';
 import { useAuth } from '../state/AuthContext';
 import { useApp } from '../state/AppContext';
@@ -7,7 +7,17 @@ import { Shell, ScreenHeader } from '../components/Shell';
 import { Button } from '../components/ui';
 
 export function AuthScreen() {
-  const { user, displayName, loading, error: authError, signUp, signIn, signInWithGitHub, signOut } = useAuth();
+  const {
+    user,
+    displayName,
+    loading,
+    error: authError,
+    signUp,
+    resendSignupConfirmation,
+    signIn,
+    signInWithGitHub,
+    signOut,
+  } = useAuth();
   const { navigate } = useApp();
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState('');
@@ -15,6 +25,8 @@ export function AuthScreen() {
   const [message, setMessage] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [verificationPending, setVerificationPending] = useState(false);
+  const [resendMessage, setResendMessage] = useState<string | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,13 +36,32 @@ export function AuthScreen() {
     try {
       if (isSignUp) {
         const signedIn = await signUp(email, password);
-        setMessage(signedIn ? 'Your account is ready.' : 'Account created. Check your email to confirm, then sign in.');
+        if (signedIn) {
+          setMessage('Your account is ready.');
+        } else {
+          setVerificationPending(true);
+          setMessage(null);
+        }
       } else {
         await signIn(email, password);
         setMessage('You are signed in.');
       }
     } catch (submitError) {
       setFormError(submitError instanceof Error ? submitError.message : 'Unable to authenticate. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function resendVerificationEmail() {
+    setSubmitting(true);
+    setFormError(null);
+    setResendMessage(null);
+    try {
+      await resendSignupConfirmation(email);
+      setResendMessage('A new verification email was requested. Check your inbox and spam folder.');
+    } catch (resendError) {
+      setFormError(resendError instanceof Error ? resendError.message : 'Unable to request another verification email.');
     } finally {
       setSubmitting(false);
     }
@@ -84,6 +115,34 @@ export function AuthScreen() {
                 Sign out
               </Button>
             </div>
+          ) : verificationPending ? (
+            <div className="text-center">
+              <div className="w-14 h-14 rounded-2xl bg-grad-brand-soft mx-auto mb-3 flex items-center justify-center text-primary-500">
+                <MailCheck size={25} />
+              </div>
+              <h1 className="font-display font-extrabold text-2xl">Check your email</h1>
+              <p role="status" className="text-sm text-ink-500 dark:text-ink-400 mt-2">
+                If an account can be created for <strong className="text-ink-700 dark:text-ink-200">{email}</strong>,
+                check your inbox and spam folder for a verification link. If nothing arrives, request another email below.
+              </p>
+              <Button block className="mt-5" disabled={submitting} onClick={() => void resendVerificationEmail()}>
+                {submitting ? 'Requesting…' : 'Resend verification email'}
+              </Button>
+              {resendMessage && <p role="status" className="mt-3 text-sm text-success-600">{resendMessage}</p>}
+              <Button
+                block
+                variant="outline"
+                className="mt-3"
+                onClick={() => {
+                  setVerificationPending(false);
+                  setIsSignUp(false);
+                  setMessage(null);
+                  setResendMessage(null);
+                }}
+              >
+                Return to sign in
+              </Button>
+            </div>
           ) : (
             <>
               <h1 className="font-display font-extrabold text-2xl">{isSignUp ? 'Create your account' : 'Welcome back'}</h1>
@@ -127,7 +186,12 @@ export function AuthScreen() {
               </Button>
               <button
                 type="button"
-                onClick={() => { setIsSignUp((value) => !value); setFormError(null); setMessage(null); }}
+                onClick={() => {
+                  setIsSignUp((value) => !value);
+                  setVerificationPending(false);
+                  setFormError(null);
+                  setMessage(null);
+                }}
                 className="tap mt-4 w-full text-sm font-semibold text-primary-600 dark:text-primary-400"
               >
                 {isSignUp ? 'Already have an account? Sign in' : 'New here? Create an account'}

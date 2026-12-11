@@ -10,6 +10,7 @@ interface AuthState {
   loading: boolean;
   error: string | null;
   signUp: (email: string, password: string) => Promise<boolean>;
+  resendSignupConfirmation: (email: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   signInWithGitHub: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -93,6 +94,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (signInError) throw signInError;
   }
 
+  async function resendSignupConfirmation(email: string): Promise<void> {
+    if (!USE_SUPABASE) throw new Error('Supabase authentication is disabled.');
+    const { error: resendError } = await getSupabaseClient().auth.resend({ type: 'signup', email });
+    if (resendError) throw resendError;
+  }
+
   async function signInWithGitHub(): Promise<void> {
     if (!USE_SUPABASE) throw new Error('Supabase authentication is disabled.');
     const { error: signInError } = await getSupabaseClient().auth.signInWithOAuth({
@@ -115,6 +122,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading,
     error,
     signUp,
+    resendSignupConfirmation,
     signIn,
     signInWithGitHub,
     signOut,
