@@ -100,7 +100,7 @@ Expected: both league rows exist with their respective catalog sizes; all clubs 
 
 ## Market expansion — implementation complete; supplied-rank corrections locally validated
 
-The owner supplied current and completed-season tables for the eight markets below and approved the provisional per-club USD values recorded in [AGENTS.md](./AGENTS.md) and [docs/PROJECT_RULES.md](./docs/PROJECT_RULES.md). The owner's instruction is that all nine queued markets, including Eredivisie Vrouwen, should sit above Damallsvenskan; no additional relative league order is assumed. The values and league rows for these eight are present locally in separate migrations with local SQL regression tests. The owner confirmed that the original eight expansion-market migrations were applied in the hosted Supabase SQL Editor; their exact hosted versions were not independently inspected. The additive rank-correction migration has passed local checks and remains local for the owner to apply.
+The owner supplied current and completed-season tables for the eight markets below and approved the provisional per-club USD values recorded in [AGENTS.md](./AGENTS.md) and [docs/PROJECT_RULES.md](./docs/PROJECT_RULES.md). The owner's instruction is that all nine queued markets, including Eredivisie Vrouwen, should sit above Damallsvenskan; no additional relative league order is assumed. The values and league rows for these eight are present locally in separate migrations with local SQL regression tests. The owner confirmed that the original eight expansion-market migrations and the additive rank-correction migration were applied in the hosted Supabase SQL Editor; their exact hosted versions were not independently inspected.
 
 1. WE League (Japan)
 2. Saudi Women's Premier League (Saudi Arabia)
@@ -120,8 +120,7 @@ The separate Eredivisie Vrouwen request remains unimplemented because the owner 
 - [x] Finish app data integration, migrations, and one focused local SQL test per approved market.
 - [x] Verify all new tickers against the full existing club catalog and validate static data against the CSV source register.
 - [x] Run the required frontend and local SQL/concurrency checks.
-- [x] Owner confirmed the original eight expansion-market migrations were applied in hosted Supabase via SQL Editor.
-- [ ] Owner applies `20261212000009_expansion_rank_corrections.sql` in filename order after local checks pass.
+- [x] Owner confirmed the original eight expansion-market migrations and `20261212000009_expansion_rank_corrections.sql` were applied in hosted Supabase via SQL Editor.
 - [ ] Owner confirms hosted counts/prices and verifies each new market in the app.
 
 ### Preliminary brand-halo research leads — not verified market data
