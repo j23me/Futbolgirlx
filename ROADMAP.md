@@ -95,6 +95,24 @@ Expected: both league rows exist with their respective catalog sizes; all clubs 
 - Admin market/economy dashboard, audited market pauses, and wallet corrections. Valuations remain owner-managed and read-only.
 - Local security mitigations for verified trading and public club-column access.
 
+## Next market expansion — owner-provided priority order
+
+1. Eredivisie Vrouwen (Netherlands)
+2. WE League (Japan)
+3. Saudi Women's Premier League (Saudi Arabia)
+4. Toppserien (Norway)
+5. Belgian Women's Super League (Belgium)
+6. USL Super League (United States)
+7. Northern Super League (Canada)
+8. ÖFB Frauen-Bundesliga (Austria)
+9. WK League (South Korea; added to the queue by owner confirmation)
+
+The owner says the first eight should be valued above Damallsvenskan, whose clubs are currently folding. WK League's relative value versus Damallsvenskan has not been specified. The numbered list is the implementation queue, not a valuation ranking among these leagues. No numeric valuations or final ranks have been supplied, so none are assigned here. Before implementing each league, obtain its last completed regular-season table, current-season club list and movement/status, and owner-supplied valuation for every club. Then validate ticker uniqueness and add one migration plus local SQL regression coverage. Do not change hosted Supabase.
+
+### Preliminary brand-halo research leads — not verified market data
+
+The user-shared summary highlights Ajax, PSV, Feyenoord; Al-Nassr, Al-Hilal, Al-Ittihad, Al-Ahli, Al-Qadsiah, NEOM SC; Anderlecht and Club YLA; RB Omiya Ardija, Urawa, Cerezo Osaka, Tokyo Verdy Beleza, INAC Kobe; DC Power, Brooklyn, Dallas Trinity, Carolina Ascent; AFC Toronto, Montreal Roses, Vancouver Rise; Rosenborg, Brann, Vålerenga; Austria Wien, Sturm Graz, SKN St. Pölten, and a future Red Bull Salzburg women's-side candidate; and, for WK League, Incheon Hyundai Steel Red Angels, Suwon FC Women, and FC Seoul. Treat these only as candidates to verify for current league membership, parent ownership, and support. They are not approved club rosters, sourced financial facts, or valuation inputs.
+
 ## Remaining before a broader public launch
 
 - [ ] Add and publish Terms and Privacy pages; complete owner/legal review of trademarks, real-world league/player data, and non-affiliation language.
@@ -121,6 +139,7 @@ Expected: both league rows exist with their respective catalog sizes; all clubs 
 ## Later roadmap
 
 1. **Production readiness:** finish the go-live checklist and record owner-confirmed production results.
-2. **Closed beta:** gather structured feedback, monitor errors, and tune simulated market mechanics based on usage.
-3. **Live football data:** select and license a source, implement server-side ingestion with provenance/error reporting, and only then connect approved results to the market.
-4. **Fantasy and monetization:** make product/legal decisions after beta; implement only explicitly approved features under the guardrails above.
+2. **Market expansion:** add the nine owner-prioritized leagues above, one at a time after the required owner data is supplied.
+3. **Closed beta:** gather structured feedback, monitor errors, and tune simulated market mechanics based on usage.
+4. **Live football data:** select and license a source, implement server-side ingestion with provenance/error reporting, and only then connect approved results to the market.
+5. **Fantasy and monetization:** make product/legal decisions after beta; implement only explicitly approved features under the guardrails above.
