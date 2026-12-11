@@ -6,7 +6,7 @@
 
 Futfex is a free-to-play football-club market game using non-redeemable virtual FXD. Core account, market, trading, portfolio, history, order, stream, store-preview, and admin features are implemented locally. The app uses Supabase for shared market/account data and Cloudflare for the frontend deployment.
 
-The owner confirmed that the repository's migrations have been applied in the hosted Supabase SQL Editor. On 11 December, owner-run read-only SQL checks confirmed the `BUND` and `SERIEA` league rows, 14/14 Bundesliga clubs and 12/12 Serie A clubs with latest prices, and trade-function permissions (`anon` denied, `authenticated` allowed). A separate preview Worker, `https://futfex-preview.tomtom24.workers.dev`, was manually deployed on 11 December; its homepage, JS/CSS assets, and SPA fallback returned HTTP 200. The existing production URL was not changed. The assistant has not accessed hosted Supabase. Production behavior still needs a user-run smoke check.
+The owner confirmed that the repository's migrations have been applied in the hosted Supabase SQL Editor. On 11 December, owner-run read-only SQL checks confirmed the `BUND` and `SERIEA` league rows, 14/14 Bundesliga clubs and 12/12 Serie A clubs with latest prices, and trade-function permissions (`anon` denied, `authenticated` allowed). The first preview build was missing the Vite Supabase variables, so its client could not load hosted clubs. The owner added them to the ignored local `.env`; a production build guard now prevents this failure from being published. The preview Worker, `https://futfex-preview.tomtom24.workers.dev`, has been rebuilt and redeployed; its homepage, JS/CSS assets, and SPA fallback return HTTP 200. The existing production URL was not changed. The assistant has not accessed hosted Supabase. Production behavior still needs a user-run smoke check.
 
 ### Verified locally on 11 December
 
@@ -29,7 +29,8 @@ These are local results only. They do not prove hosted configuration, production
 - [x] Run frontend typecheck, lint, tests, production build, and official-name check.
 - [x] Owner-run hosted SQL smoke check confirmed German/Italian club counts, latest prices, and trade-function permissions.
 - [x] Review and commit the German/Italian app mapping fix.
-- [x] Deploy the build to an isolated Cloudflare preview and verify homepage, assets, and SPA fallback.
+- [x] Fail production builds when the required Supabase URL or anon key is missing.
+- [x] Rebuild and redeploy the configured app to an isolated Cloudflare preview; verify homepage, assets, and SPA fallback.
 - [ ] Owner phone-check the preview's visual layout and German/Italian league selection; avoid trades until the preview's Supabase target is confirmed.
 - [ ] Confirm German and Italian leagues appear in the app after the new frontend build is deployed.
 - [ ] Owner confirms the production URL, auth redirect configuration, email confirmation/sender, admin access, and scheduled jobs.

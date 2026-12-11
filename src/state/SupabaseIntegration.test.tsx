@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from './AuthContext';
 import { TradeSheet } from '../screens/TradeSheet';
 import { CompareScreen } from '../screens/CompareScreen';
 import { AuthScreen } from '../screens/AuthScreen';
+import { ChooseLeagueScreen } from '../screens/ChooseLeagueScreen';
 import type { TradeResult } from '../types';
 
 const supabaseMock = vi.hoisted(() => {
@@ -207,6 +208,13 @@ describe('Supabase integration', () => {
 
     expect(app().getClub('TORI')?.id).toBe('TORI');
     expect(app().getClub('MUNI')?.id).toBe('MUNI');
+  });
+
+  it('shows Serie A and Bundesliga in league selection after Supabase clubs load', async () => {
+    renderApp(<ChooseLeagueScreen />);
+
+    expect(await screen.findByText('SERIE A F')).toBeTruthy();
+    expect(await screen.findByText('BUNDESLIGA F')).toBeTruthy();
   });
 
   it('executes a successful buy through the server and uses its returned values', async () => {
