@@ -12,8 +12,11 @@ export function AuthScreen() {
     displayName,
     loading,
     error: authError,
+    passwordRecovery,
     signUp,
     resendSignupConfirmation,
+    requestPasswordReset,
+    updatePassword,
     signIn,
     signInWithGitHub,
     signOut,
@@ -27,6 +30,11 @@ export function AuthScreen() {
   const [submitting, setSubmitting] = useState(false);
   const [verificationPending, setVerificationPending] = useState(false);
   const [resendMessage, setResendMessage] = useState<string | null>(null);
+  const [passwordResetRequestMode, setPasswordResetRequestMode] = useState(false);
+  const [passwordResetRequested, setPasswordResetRequested] = useState(false);
+  const [passwordResetComplete, setPasswordResetComplete] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -34,7 +42,11 @@ export function AuthScreen() {
     setMessage(null);
     setFormError(null);
     try {
-      if (isSignUp) {
+      if (passwordResetRequestMode) {
+        setPasswordResetRequested(false);
+        await requestPasswordReset(email);
+        setPasswordResetRequested(true);
+      } else if (isSignUp) {
         const signedIn = await signUp(email, password);
         if (signedIn) {
           setMessage('Your account is ready.');
@@ -48,6 +60,25 @@ export function AuthScreen() {
       }
     } catch (submitError) {
       setFormError(submitError instanceof Error ? submitError.message : 'Unable to authenticate. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function submitNewPassword(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSubmitting(true);
+    setFormError(null);
+    try {
+      if (newPassword !== confirmPassword) {
+        throw new Error('Passwords do not match.');
+      }
+      await updatePassword(newPassword);
+      setPasswordResetComplete(true);
+      setNewPassword('');
+      setConfirmPassword('');
+    } catch (resetError) {
+      setFormError(resetError instanceof Error ? resetError.message : 'Unable to update your password.');
     } finally {
       setSubmitting(false);
     }
@@ -99,6 +130,52 @@ export function AuthScreen() {
             <p className="text-sm text-ink-500 dark:text-ink-400">Supabase is disabled. The app is using local-only mode.</p>
           ) : loading ? (
             <p className="text-sm text-ink-500 dark:text-ink-400">Checking your session…</p>
+          ) : passwordRecovery ? (
+            <div>
+              <h1 className="font-display font-extrabold text-2xl">Choose a new password</h1>
+              <p className="text-sm text-ink-500 dark:text-ink-400 mt-1 mb-5">
+                Enter and confirm a new password for your account.
+              </p>
+              <form className="space-y-3.5" onSubmit={(event) => void submitNewPassword(event)}>
+                <label className="block text-xs font-semibold text-ink-500 dark:text-ink-400">
+                  New password
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    minLength={6}
+                    required
+                    value={newPassword}
+                    onChange={(event) => setNewPassword(event.target.value)}
+                    className="mt-1.5 w-full h-12 px-3 rounded-xl bg-ink-100 dark:bg-ink-800 text-sm font-normal text-ink-900 dark:text-ink-100 focus:outline-none focus:ring-2 focus:ring-primary-400"
+                  />
+                </label>
+                <label className="block text-xs font-semibold text-ink-500 dark:text-ink-400">
+                  Confirm new password
+                  <input
+                    type="password"
+                    autoComplete="new-password"
+                    minLength={6}
+                    required
+                    value={confirmPassword}
+                    onChange={(event) => setConfirmPassword(event.target.value)}
+                    className="mt-1.5 w-full h-12 px-3 rounded-xl bg-ink-100 dark:bg-ink-800 text-sm font-normal text-ink-900 dark:text-ink-100 focus:outline-none focus:ring-2 focus:ring-primary-400"
+                  />
+                </label>
+                <Button block type="submit" disabled={submitting}>
+                  {submitting ? 'Updating…' : 'Update password'}
+                </Button>
+              </form>
+            </div>
+          ) : passwordResetComplete ? (
+            <div className="text-center">
+              <h1 className="font-display font-extrabold text-2xl">Password updated</h1>
+              <p role="status" className="text-sm text-ink-500 dark:text-ink-400 mt-2">
+                Your new password is ready to use.
+              </p>
+              <Button block className="mt-5" onClick={() => setPasswordResetComplete(false)}>
+                Continue
+              </Button>
+            </div>
           ) : user ? (
             <div className="text-center">
               <div className="w-14 h-14 rounded-2xl bg-grad-brand-soft mx-auto mb-3 flex items-center justify-center text-primary-500">
@@ -143,6 +220,46 @@ export function AuthScreen() {
                 Return to sign in
               </Button>
             </div>
+          ) : passwordResetRequestMode ? (
+            <div>
+              <h1 className="font-display font-extrabold text-2xl">Reset your password</h1>
+              <p className="text-sm text-ink-500 dark:text-ink-400 mt-1 mb-5">
+                Enter your email address and we’ll request a password reset link.
+              </p>
+              <form className="space-y-3.5" onSubmit={(event) => void submit(event)}>
+                <label className="block text-xs font-semibold text-ink-500 dark:text-ink-400">
+                  Email
+                  <input
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    className="mt-1.5 w-full h-12 px-3 rounded-xl bg-ink-100 dark:bg-ink-800 text-sm font-normal text-ink-900 dark:text-ink-100 focus:outline-none focus:ring-2 focus:ring-primary-400"
+                  />
+                </label>
+                <Button block type="submit" disabled={submitting}>
+                  {submitting ? 'Requesting…' : passwordResetRequested ? 'Send another reset link' : 'Send reset link'}
+                </Button>
+              </form>
+              {passwordResetRequested && (
+                <p role="status" className="mt-3 text-sm text-ink-500 dark:text-ink-400">
+                  If an account exists for this address, a password reset email was requested. Check your inbox and spam folder.
+                </p>
+              )}
+              <Button
+                block
+                variant="outline"
+                className="mt-3"
+                onClick={() => {
+                  setPasswordResetRequestMode(false);
+                  setPasswordResetRequested(false);
+                  setFormError(null);
+                }}
+              >
+                Return to sign in
+              </Button>
+            </div>
           ) : (
             <>
               <h1 className="font-display font-extrabold text-2xl">{isSignUp ? 'Create your account' : 'Welcome back'}</h1>
@@ -177,6 +294,20 @@ export function AuthScreen() {
                   {submitting ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'}
                 </Button>
               </form>
+              {!isSignUp && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPasswordResetRequestMode(true);
+                    setPasswordResetRequested(false);
+                    setFormError(null);
+                    setMessage(null);
+                  }}
+                  className="tap mt-3 w-full text-sm font-semibold text-primary-600 dark:text-primary-400"
+                >
+                  Forgot password?
+                </button>
+              )}
               <div className="relative my-4 text-center">
                 <span className="relative z-10 bg-white dark:bg-ink-900 px-2 text-xs text-ink-400">or continue with</span>
                 <span className="absolute inset-x-0 top-1/2 border-t border-ink-100 dark:border-ink-800" />
@@ -189,6 +320,8 @@ export function AuthScreen() {
                 onClick={() => {
                   setIsSignUp((value) => !value);
                   setVerificationPending(false);
+                  setPasswordResetRequestMode(false);
+                  setPasswordResetRequested(false);
                   setFormError(null);
                   setMessage(null);
                 }}

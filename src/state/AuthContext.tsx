@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { USE_SUPABASE } from '../config';
+import { changePassword as savePassword } from '../data/supabase';
 import { getSupabaseClient } from '../lib/supabase';
 
 interface AuthState {
@@ -9,8 +10,11 @@ interface AuthState {
   displayName: string | null;
   loading: boolean;
   error: string | null;
+  passwordRecovery: boolean;
   signUp: (email: string, password: string) => Promise<boolean>;
   resendSignupConfirmation: (email: string) => Promise<void>;
+  requestPasswordReset: (email: string) => Promise<void>;
+  updatePassword: (password: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   signInWithGitHub: () => Promise<void>;
   signOut: () => Promise<void>;
@@ -27,6 +31,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [displayName, setDisplayName] = useState<string | null>(null);
   const [loading, setLoading] = useState(USE_SUPABASE);
   const [error, setError] = useState<string | null>(null);
+  const [passwordRecovery, setPasswordRecovery] = useState(false);
 
   useEffect(() => {
     if (!USE_SUPABASE) {
@@ -42,8 +47,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setLoading(false);
       return;
     }
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, nextSession) => {
       setSession(nextSession);
+      if (event === 'PASSWORD_RECOVERY') setPasswordRecovery(true);
+      if (event === 'SIGNED_OUT') setPasswordRecovery(false);
       setError(null);
     });
 
@@ -100,6 +107,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (resendError) throw resendError;
   }
 
+  async function requestPasswordReset(email: string): Promise<void> {
+    if (!USE_SUPABASE) throw new Error('Supabase authentication is disabled.');
+    const { error: resetError } = await getSupabaseClient().auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin,
+    });
+    if (resetError) throw resetError;
+  }
+
+  async function updatePassword(password: string): Promise<void> {
+    if (!USE_SUPABASE) throw new Error('Supabase authentication is disabled.');
+    await savePassword(password);
+    setPasswordRecovery(false);
+  }
+
   async function signInWithGitHub(): Promise<void> {
     if (!USE_SUPABASE) throw new Error('Supabase authentication is disabled.');
     const { error: signInError } = await getSupabaseClient().auth.signInWithOAuth({
@@ -121,12 +142,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     displayName,
     loading,
     error,
+    passwordRecovery,
     signUp,
     resendSignupConfirmation,
+    requestPasswordReset,
+    updatePassword,
     signIn,
     signInWithGitHub,
     signOut,
-  }), [session, displayName, loading, error]);
+  }), [session, displayName, loading, error, passwordRecovery]);
 
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }

@@ -200,7 +200,7 @@ function loadUiMode(): UiMode {
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const { user, loading: authLoading } = useAuth();
+  const { user, loading: authLoading, passwordRecovery } = useAuth();
   const [screen, setScreen] = useState<Screen>(() => loadPersisted<Screen>(STORAGE_KEYS.screen, 'splash'));
   const [selectedLeagueId, setSelectedLeagueId] = useState<string>('nwsl');
   const [selectedClubId, setSelectedClubId] = useState<string | null>(null);
@@ -232,6 +232,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   useEffect(() => savePersisted(STORAGE_KEYS.screen, screen), [screen]);
+  useEffect(() => {
+    if (passwordRecovery) setScreen('auth');
+  }, [passwordRecovery]);
   useEffect(() => savePersisted(STORAGE_KEYS.onboarded, onboarded), [onboarded]);
   useEffect(() => savePersisted(STORAGE_KEYS.dark, dark), [dark]);
   useEffect(() => {

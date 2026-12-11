@@ -1,5 +1,6 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
+import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MOCK_CLUBS_BY_ID } from '../data/mockData';
 import { AppProvider, useApp } from './AppContext';
@@ -118,7 +119,10 @@ const supabaseMock = vi.hoisted(() => {
   const signInWithOAuth = vi.fn(async () => ({ data: { provider: 'github', url: null }, error: null }));
   const signUp = vi.fn(async () => ({ data: { session: null }, error: null }));
   const resend = vi.fn(async () => ({ data: {}, error: null }));
+  const resetPasswordForEmail = vi.fn(async () => ({ data: {}, error: null }));
+  const updateUser = vi.fn(async () => ({ data: { user: null }, error: null }));
   let authSession: { user: { id: string; email: string } } | null = null;
+  let authStateChangeHandler: ((event: AuthChangeEvent, session: Session | null) => void) | null = null;
 
   function query(table: string) {
     const data = rows[table] ?? [];
@@ -158,6 +162,8 @@ const supabaseMock = vi.hoisted(() => {
     signInWithOAuth,
     signUp,
     resend,
+    resetPasswordForEmail,
+    updateUser,
     client: {
       from: (table: string) => query(table),
       rpc,
@@ -167,24 +173,33 @@ const supabaseMock = vi.hoisted(() => {
         signUp,
         resend,
         signInWithOAuth,
-        onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+        resetPasswordForEmail,
+        updateUser,
+        onAuthStateChange: (callback: (event: AuthChangeEvent, session: Session | null) => void) => {
+          authStateChangeHandler = callback;
+          return { data: { subscription: { unsubscribe: () => { authStateChangeHandler = null; } } } };
+        },
         getSession: async () => ({ data: { session: authSession }, error: null }),
       },
     },
     setRpcResult: (data: unknown, error: { message: string } | null = null) => { rpcResult = { data, error }; },
     setTableError: (table: string, error: { message: string } | null) => { tableErrors[table] = error; },
     setAuthSession: (session: typeof authSession) => { authSession = session; },
+    emitAuthEvent: (event: AuthChangeEvent, session: Session | null) => authStateChangeHandler?.(event, session),
     emitTick: (tick: { club_id: string; price: number; created_at: string }) => realtimeHandler?.({ new: tick }),
     reset: () => {
       rpcResult = { data: null, error: null };
       realtimeHandler = null;
       authSession = null;
+      authStateChangeHandler = null;
       Object.keys(tableErrors).forEach((table) => delete tableErrors[table]);
       selectedFields.length = 0;
       rpc.mockClear();
       signInWithOAuth.mockClear();
       signUp.mockClear();
       resend.mockClear();
+      resetPasswordForEmail.mockClear();
+      updateUser.mockClear();
     },
   };
 });
@@ -337,6 +352,51 @@ describe('Supabase integration', () => {
       email: 'new-trader@example.test',
       password: 'secure-password',
     });
+  });
+
+  it('requests a password reset email from the sign-in screen', async () => {
+    renderApp(<AuthScreen />);
+    fireEvent.click(await screen.findByRole('button', { name: 'Forgot password?' }));
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'trader@example.test' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send reset link' }));
+
+    expect((await screen.findByRole('status')).textContent).toContain('If an account exists');
+    expect(supabaseMock.resetPasswordForEmail).toHaveBeenCalledWith('trader@example.test', {
+      redirectTo: window.location.origin,
+    });
+  });
+
+  it('updates the password after a recovery link opens the app', async () => {
+    const { app } = renderApp(<AuthScreen />);
+    await screen.findByRole('button', { name: 'Forgot password?' });
+    const recoverySession: Session = {
+      access_token: 'recovery-access-token',
+      token_type: 'bearer',
+      expires_in: 3600,
+      refresh_token: 'recovery-refresh-token',
+      user: {
+        id: 'recovery-user',
+        app_metadata: { provider: 'email', providers: ['email'] },
+        user_metadata: {},
+        aud: 'authenticated',
+        created_at: '2026-12-11T00:00:00.000Z',
+        email: 'trader@example.test',
+      },
+    };
+    act(() => supabaseMock.emitAuthEvent('PASSWORD_RECOVERY', recoverySession));
+
+    expect(await screen.findByRole('heading', { name: 'Choose a new password' })).toBeTruthy();
+    await waitFor(() => expect(app().screen).toBe('auth'));
+    fireEvent.change(screen.getByLabelText('New password'), { target: { value: 'strong-new-password' } });
+    fireEvent.change(screen.getByLabelText('Confirm new password'), { target: { value: 'different-password' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Update password' }));
+    expect((await screen.findByRole('alert')).textContent).toContain('Passwords do not match.');
+    expect(supabaseMock.updateUser).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText('Confirm new password'), { target: { value: 'strong-new-password' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Update password' }));
+    expect(await screen.findByRole('heading', { name: 'Password updated' })).toBeTruthy();
+    expect(supabaseMock.updateUser).toHaveBeenCalledWith({ password: 'strong-new-password' });
   });
 
   it('maps every expected database trade error to a clear message', async () => {
