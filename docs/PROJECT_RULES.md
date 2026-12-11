@@ -58,6 +58,7 @@ Futfex ("female football exchange") is a free-to-play virtual stock market for w
 Position adjustment formula used in league migrations:
 `round(0.06 * (club_count - 1 - (final_rank - 1) * 2) / (club_count - 1), 5)`, and `0` when `final_rank` is null.
 Note: if a league has more clubs than ranked clubs (for example Sweden: 14 clubs, 12 ranked), the lowest ranked club does not reach −6%. That is accepted.
+If a supplied final rank exceeds the current market club count after a roster contraction, retain the supplied `final_rank` and cap only the adjustment rank at the current club count. USL's Fort Lauderdale club retains rank 9 while its adjustment uses the current 8-club size.
 
 ## 4. Tickers
 
@@ -88,6 +89,8 @@ Note: if a league has more clubs than ranked clubs (for example Sweden: 14 clubs
 The eight owner-approved expansion markets are added by the later local migrations `20261212000001_we_league_market.sql` through `20261212000008_wk_league_market.sql`, in the league order listed in the roadmap. The list above is not exhaustive; inspect `supabase/migrations` for the full current filename order.
 
 **Hosted status (owner-reported 9 Dec 2026):** The owner reports having run the pending migrations in hosted Supabase. Exact applied versions, league data, and cron status have not been independently verified; do not query the hosted project. Update this line only from owner confirmation.
+
+**Expansion-market status:** The owner subsequently confirmed that the original eight expansion-market migrations were applied in the hosted Supabase SQL Editor. Exact hosted migration versions have not been independently inspected. The additive rank-correction migration `20261212000009_expansion_rank_corrections.sql` is local only until the owner applies it after local checks; do not query hosted Supabase.
 
 ### Pattern for adding a league (one new migration per league)
 

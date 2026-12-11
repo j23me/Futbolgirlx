@@ -20,7 +20,7 @@ begin
         ('LASK', 55000000::bigint, 7::int, 8),
         ('ALTA', 50000000::bigint, 5::int, 5),
         ('KLEI', 45000000::bigint, 9::int, 9),
-        ('SUED', 40000000::bigint, null::int, 10)
+        ('SUED', 40000000::bigint, 10::int, 10)
     )
     select 1
     from expected e

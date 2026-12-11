@@ -23,7 +23,7 @@ The League Market tab now includes the selected league's index and 24-hour chang
 - Under local `anon` role, `EXPLAIN ANALYZE` confirmed `price_ticks_club_time` index scans and returned 147 latest-price rows in 1.615 ms. Local results do not prove hosted query performance.
 - Lint passed with one existing Fast Refresh warning in `src/state/AppContext.tsx`.
 - Production build passed with the existing large-chunk warning. `npm run check:names` passed for 117 UI names.
-- Local expansion check: all eight new league rows and all 72 clubs match their CSV and TypeScript records; the local catalog has 219 unique valid tickers, and missing final ranks remain null.
+- The prior expansion catalog check confirmed the original eight league rows and 72 clubs matched their CSV and TypeScript records, with 219 unique valid tickers. The new rank-correction migration and focused rank assertions have since passed local validation.
 - After adding the expansion markets, all 25 standalone SQL tests passed. The concurrency suite passed with 400 trades, zero deadlocks, zero wallet reconciliation differences, and zero `shares_held` mismatches.
 - Frontend tests passed: 118 tests across 21 files. Typecheck passed; lint had zero errors and the existing Fast Refresh warning; production build passed with the existing large-chunk warning. `npm run check:names` reported no official names in UI source.
 
@@ -98,9 +98,9 @@ Expected: both league rows exist with their respective catalog sizes; all clubs 
 - Admin market/economy dashboard, audited market pauses, and wallet corrections. Valuations remain owner-managed and read-only.
 - Local security mitigations for verified trading and public club-column access.
 
-## Market expansion — local implementation complete, owner application pending
+## Market expansion — implementation complete; supplied-rank corrections locally validated
 
-The owner supplied current and completed-season tables for the eight markets below and approved the provisional per-club USD values recorded in [AGENTS.md](./AGENTS.md) and [docs/PROJECT_RULES.md](./docs/PROJECT_RULES.md). The owner's instruction is that all nine queued markets, including Eredivisie Vrouwen, should sit above Damallsvenskan; no additional relative league order is assumed. The values and league rows for these eight are now present locally in separate migrations with local SQL regression tests. **Do not apply these migrations to hosted Supabase; the owner applies them manually after local checks.**
+The owner supplied current and completed-season tables for the eight markets below and approved the provisional per-club USD values recorded in [AGENTS.md](./AGENTS.md) and [docs/PROJECT_RULES.md](./docs/PROJECT_RULES.md). The owner's instruction is that all nine queued markets, including Eredivisie Vrouwen, should sit above Damallsvenskan; no additional relative league order is assumed. The values and league rows for these eight are present locally in separate migrations with local SQL regression tests. The owner confirmed that the original eight expansion-market migrations were applied in the hosted Supabase SQL Editor; their exact hosted versions were not independently inspected. The additive rank-correction migration has passed local checks and remains local for the owner to apply.
 
 1. WE League (Japan)
 2. Saudi Women's Premier League (Saudi Arabia)
@@ -111,7 +111,7 @@ The owner supplied current and completed-season tables for the eight markets bel
 7. ÖFB Frauen-Bundesliga (Austria)
 8. WK League (South Korea)
 
-Position adjustments use only supplied final regular-season ranks. Ranks remain null where the final regular-season evidence was not supplied: all Belgian clubs (the supplied 2025–26 positions are from championship playoffs), USL clubs (the prior final regular-season table is not in the implementation inputs), Al-Taraji, Rapid Wien, and Südburgenland. The USL ranks need reconciliation from the owner's earlier table before any further data refresh; no rank is inferred here. Current table placements are stored separately and do not replace final ranks.
+Position adjustments use supplied final regular-season ranks; playoff standings and results do not affect them. The owner has now supplied the Belgian 2025–26 regular-competition ranks and the USL 2025–26 final regular-season ranks. RAAL remains unranked because it replaced Westerlo for 2026–27; Spokane Zephyr's rank is not added because it is absent from the current USL roster. Fort Lauderdale retains its supplied 9th-place rank while its adjustment is capped at the current eight-club market size. The owner also supplied Austria's complete 2025–26 regular-season table: Südburgenland is 10th and remains in the top flight after Neulengbach's withdrawal; Rapid Wien was in the second tier and therefore has no top-flight final rank. Al-Taraji remains unranked because no prior-season top-flight position was supplied. Current table placements remain separate from final ranks.
 
 The separate Eredivisie Vrouwen request remains unimplemented because the owner has not approved exact per-club values. Its 2025–26 and 2026–27 tables and the De Graafschap/Hera United promotion-relegation correction are recorded in the conversation; do not invent the missing valuation set.
 
@@ -120,7 +120,8 @@ The separate Eredivisie Vrouwen request remains unimplemented because the owner 
 - [x] Finish app data integration, migrations, and one focused local SQL test per approved market.
 - [x] Verify all new tickers against the full existing club catalog and validate static data against the CSV source register.
 - [x] Run the required frontend and local SQL/concurrency checks.
-- [ ] Owner applies the migrations to hosted Supabase in filename order after local checks pass.
+- [x] Owner confirmed the original eight expansion-market migrations were applied in hosted Supabase via SQL Editor.
+- [ ] Owner applies `20261212000009_expansion_rank_corrections.sql` in filename order after local checks pass.
 - [ ] Owner confirms hosted counts/prices and verifies each new market in the app.
 
 ### Preliminary brand-halo research leads — not verified market data

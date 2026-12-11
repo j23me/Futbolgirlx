@@ -22,8 +22,9 @@ function round6(value: number): number {
 
 function positionAdjustment(rank: number | null, clubCount: number): number {
   if (rank === null) return 0;
+  const adjustmentRank = Math.min(rank, clubCount);
   return Math.round(
-    (0.06 * (clubCount - 1 - (rank - 1) * 2)) / (clubCount - 1) * 100_000,
+    (0.06 * (clubCount - 1 - (adjustmentRank - 1) * 2)) / (clubCount - 1) * 100_000,
   ) / 100_000;
 }
 

@@ -9,34 +9,38 @@ begin
   end if;
 
   if exists (
-    with expected (id, valuation_usd, current_rank) as (
+    with expected (id, valuation_usd, final_rank, current_rank) as (
       values
-        ('CARS', 90000000::bigint, 1),
-        ('DCPO', 85000000::bigint, 2),
-        ('JAX', 80000000::bigint, 3),
-        ('LEX', 70000000::bigint, 4),
-        ('DALL', 75000000::bigint, 5),
-        ('TBSU', 60000000::bigint, 6),
-        ('BKLY', 75000000::bigint, 7),
-        ('FTLU', 55000000::bigint, 8)
+        ('CARS', 90000000::bigint, 3, 1),
+        ('DCPO', 85000000::bigint, 6, 2),
+        ('JAX', 80000000::bigint, 2, 3),
+        ('LEX', 70000000::bigint, 1, 4),
+        ('DALL', 75000000::bigint, 4, 5),
+        ('TBSU', 60000000::bigint, 8, 6),
+        ('BKLY', 75000000::bigint, 7, 7),
+        ('FTLU', 55000000::bigint, 9, 8)
     )
     select 1
     from expected e
     left join public.clubs c on c.id = e.id and c.league_id = 'USLSL'
     where c.id is null
       or c.valuation_usd <> e.valuation_usd
-      or c.final_rank is not null
+      or c.final_rank is distinct from e.final_rank
       or c.data->>'currentRank' is distinct from e.current_rank::text
       or c.season_label is distinct from '2025-26'
       or c.float_shares <> 10000000
       or c.valuation_source is distinct from 'Futfex valuation'
       or c.initial_price <> round(e.valuation_usd::numeric / 10000000, 6)
-      or c.position_adj <> 0
-      or c.anchor_price <> c.initial_price
+      or c.position_adj is distinct from case
+        when e.final_rank is null then 0::numeric
+        else round((0.06::numeric * (7 - (least(e.final_rank, 8) - 1) * 2)) / 7, 5)
+      end
+      or c.anchor_price <> c.base_anchor_price
       or c.data->>'played' is null
       or c.data->>'points' is null
-      or c.data->>'standingsSource' is distinct from 'Owner-supplied current table; prior final table not available in retained inputs'
+      or c.data->>'standingsSource' is distinct from 'Owner-supplied 2025-26 final regular-season standings; Spokane Zephyr is not in the 2026-27 roster'
       or c.data->>'source' is distinct from 'Futfex valuation'
+      or c.data ? 'rankingNote'
       or c.data->>'asOfDate' is distinct from '2026-12-11'
       or not exists (
         select 1 from public.price_ticks t

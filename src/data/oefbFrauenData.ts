@@ -10,7 +10,7 @@ const clubs: ExpansionMarketClub[] = [
   { id: 'LASK', valuationUsd: 55000000, finalRank: 7, currentRank: 8, played: 14, wins: 4, draws: 2, losses: 8, goalsFor: 13, goalsAgainst: 25, points: 14 },
   { id: 'ALTA', valuationUsd: 50000000, finalRank: 5, currentRank: 5, played: 14, wins: 5, draws: 3, losses: 6, goalsFor: 22, goalsAgainst: 27, points: 18 },
   { id: 'KLEI', valuationUsd: 45000000, finalRank: 9, currentRank: 9, played: 14, wins: 2, draws: 1, losses: 11, goalsFor: 11, goalsAgainst: 40, points: 7 },
-  { id: 'SUED', valuationUsd: 40000000, finalRank: null, currentRank: 10, played: 14, wins: 1, draws: 3, losses: 10, goalsFor: 8, goalsAgainst: 35, points: 6 },
+  { id: 'SUED', valuationUsd: 40000000, finalRank: 10, currentRank: 10, played: 14, wins: 1, draws: 3, losses: 10, goalsFor: 8, goalsAgainst: 35, points: 6 },
 ];
 
 export const OEFB_FRAUEN_CLUBS = createExpansionMarketClubs(

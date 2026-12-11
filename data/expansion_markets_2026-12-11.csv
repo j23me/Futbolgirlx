@@ -31,38 +31,38 @@ MOLD,TOPP,Molde FK Women,42000000,9,9,22,6,3,13,27,43,21,2026,2026,Toppserien of
 ROA,TOPP,Røa IL,40000000,10,10,22,4,5,13,20,46,17,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
 LSK,TOPP,LSK Kvinner FK,41000000,11,11,22,4,4,14,26,46,16,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
 BODO,TOPP,FK Bodø/Glimt Kvinner,40000000,12,12,22,1,3,18,14,79,6,2026,2026,Toppserien official table,Futfex valuation,2026-12-11
-ANDR,BELG,RSC Anderlecht,85000000,,1,9,8,0,1,23,5,24,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
-BRUG,BELG,Club YLA (Club Brugge),80000000,,2,9,6,3,0,20,7,21,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
-GENK,BELG,KRC Genk Ladies,60000000,,3,10,5,2,3,12,10,17,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
-RAAL,BELG,Les Louviéroises (RAAL),50000000,,4,10,4,4,2,14,9,16,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
-LEUV,BELG,Oud-Heverlee Leuven,75000000,,5,10,3,5,2,20,9,14,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
-STAN,BELG,Standard Femina,55000000,,6,10,4,0,6,11,24,12,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
-ZULT,BELG,Zulte Waregem,40000000,,7,10,1,0,9,9,21,3,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
-GENT,BELG,KAA Gent Ladies,45000000,,8,10,1,0,9,6,30,3,2025-26,2026-27,Owner-supplied table; prior-season playoff positions not used for regular-season rank,Futfex valuation,2026-12-11
-CARS,USLSL,Carolina Ascent FC,90000000,,1,14,9,3,2,23,9,30,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
-DCPO,USLSL,DC Power FC,85000000,,2,14,8,3,3,23,12,27,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
-JAX,USLSL,Sporting JAX,80000000,,3,14,6,6,2,28,20,24,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
-LEX,USLSL,Lexington SC,70000000,,4,14,7,2,5,24,13,23,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
-DALL,USLSL,Dallas Trinity FC,75000000,,5,14,5,3,6,15,19,18,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
-TBSU,USLSL,Tampa Bay Sun FC,60000000,,6,14,3,4,7,13,19,13,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
-BKLY,USLSL,Brooklyn FC,75000000,,7,14,3,3,8,13,29,12,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
-FTLU,USLSL,Fort Lauderdale United FC,55000000,,8,14,2,2,10,7,25,8,2025-26,2026-27,Owner-supplied table; prior-season final regular-season ranks not available,Futfex valuation,2026-12-11
+ANDR,BELG,RSC Anderlecht,85000000,2,1,9,8,0,1,23,5,24,2025-26,2026-27,Owner-supplied 2025-26 regular competition standings; RAAL replaced Westerlo for 2026-27,Futfex valuation,2026-12-11
+BRUG,BELG,Club YLA (Club Brugge),80000000,3,2,9,6,3,0,20,7,21,2025-26,2026-27,Owner-supplied 2025-26 regular competition standings; RAAL replaced Westerlo for 2026-27,Futfex valuation,2026-12-11
+GENK,BELG,KRC Genk Ladies,60000000,6,3,10,5,2,3,12,10,17,2025-26,2026-27,Owner-supplied 2025-26 regular competition standings; RAAL replaced Westerlo for 2026-27,Futfex valuation,2026-12-11
+RAAL,BELG,Les Louviéroises (RAAL),50000000,,4,10,4,4,2,14,9,16,2025-26,2026-27,Owner-supplied 2025-26 regular competition standings; RAAL replaced Westerlo for 2026-27,Futfex valuation,2026-12-11
+LEUV,BELG,Oud-Heverlee Leuven,75000000,1,5,10,3,5,2,20,9,14,2025-26,2026-27,Owner-supplied 2025-26 regular competition standings; RAAL replaced Westerlo for 2026-27,Futfex valuation,2026-12-11
+STAN,BELG,Standard Femina,55000000,4,6,10,4,0,6,11,24,12,2025-26,2026-27,Owner-supplied 2025-26 regular competition standings; RAAL replaced Westerlo for 2026-27,Futfex valuation,2026-12-11
+ZULT,BELG,Zulte Waregem,40000000,5,7,10,1,0,9,9,21,3,2025-26,2026-27,Owner-supplied 2025-26 regular competition standings; RAAL replaced Westerlo for 2026-27,Futfex valuation,2026-12-11
+GENT,BELG,KAA Gent Ladies,45000000,7,8,10,1,0,9,6,30,3,2025-26,2026-27,Owner-supplied 2025-26 regular competition standings; RAAL replaced Westerlo for 2026-27,Futfex valuation,2026-12-11
+CARS,USLSL,Carolina Ascent FC,90000000,3,1,14,9,3,2,23,9,30,2025-26,2026-27,Owner-supplied 2025-26 final regular-season standings; Spokane Zephyr is not in the 2026-27 roster,Futfex valuation,2026-12-11
+DCPO,USLSL,DC Power FC,85000000,6,2,14,8,3,3,23,12,27,2025-26,2026-27,Owner-supplied 2025-26 final regular-season standings; Spokane Zephyr is not in the 2026-27 roster,Futfex valuation,2026-12-11
+JAX,USLSL,Sporting JAX,80000000,2,3,14,6,6,2,28,20,24,2025-26,2026-27,Owner-supplied 2025-26 final regular-season standings; Spokane Zephyr is not in the 2026-27 roster,Futfex valuation,2026-12-11
+LEX,USLSL,Lexington SC,70000000,1,4,14,7,2,5,24,13,23,2025-26,2026-27,Owner-supplied 2025-26 final regular-season standings; Spokane Zephyr is not in the 2026-27 roster,Futfex valuation,2026-12-11
+DALL,USLSL,Dallas Trinity FC,75000000,4,5,14,5,3,6,15,19,18,2025-26,2026-27,Owner-supplied 2025-26 final regular-season standings; Spokane Zephyr is not in the 2026-27 roster,Futfex valuation,2026-12-11
+TBSU,USLSL,Tampa Bay Sun FC,60000000,8,6,14,3,4,7,13,19,13,2025-26,2026-27,Owner-supplied 2025-26 final regular-season standings; Spokane Zephyr is not in the 2026-27 roster,Futfex valuation,2026-12-11
+BKLY,USLSL,Brooklyn FC,75000000,7,7,14,3,3,8,13,29,12,2025-26,2026-27,Owner-supplied 2025-26 final regular-season standings; Spokane Zephyr is not in the 2026-27 roster,Futfex valuation,2026-12-11
+FTLU,USLSL,Fort Lauderdale United FC,55000000,9,8,14,2,2,10,7,25,2025-26,2026-27,Owner-supplied 2025-26 final regular-season standings; Spokane Zephyr is not in the 2026-27 roster; adjustment rank capped at current roster size,Futfex valuation,2026-12-11
 MTLR,NSL,Montreal Roses FC,85000000,1,1,25,12,9,4,43,27,45,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
 OTTA,NSL,Ottawa Rapid FC,70000000,2,2,25,12,4,9,49,44,40,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
 TORO,NSL,AFC Toronto,90000000,3,3,25,10,9,6,38,24,39,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
 VANC,NSL,Vancouver Rise FC,80000000,4,4,25,9,12,4,47,55,31,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
 HALI,NSL,Halifax Tides FC,55000000,5,5,25,7,8,10,24,24,29,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
 CALG,NSL,Calgary Wild FC,60000000,6,6,25,5,6,14,28,55,21,2026,2026,Northern Super League official standings,Futfex valuation,2026-12-11
-SALZ,OEFBF,FC Red Bull Salzburg,90000000,4,4,13,6,1,6,16,17,19,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
-AUWI,OEFBF,FK Austria Wien,85000000,1,2,13,10,2,1,37,3,32,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
-STPL,OEFBF,SKN St. Pölten,80000000,2,1,14,12,1,1,41,7,37,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
-STUR,OEFBF,SK Sturm Graz,75000000,3,3,14,10,2,2,35,11,32,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
-VIEN,OEFBF,First Vienna FC 1894,60000000,6,6,14,3,6,5,21,28,15,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
-RAPI,OEFBF,SK Rapid Wien,58000000,,7,14,3,5,6,16,27,14,2025-26,2026-27,Owner-supplied table; absent from prior-season table,Futfex valuation,2026-12-11
-LASK,OEFBF,LASK,55000000,7,8,14,4,2,8,13,25,14,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
-ALTA,OEFBF,SCR Altach,50000000,5,5,14,5,3,6,22,27,18,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
-KLEI,OEFBF,Union Kleinmünchen / BW Linz,45000000,9,9,14,2,1,11,11,40,7,2025-26,2026-27,Owner-supplied table; source note cites Wikipedia,Futfex valuation,2026-12-11
-SUED,OEFBF,FC Südburgenland,40000000,,10,14,1,3,10,8,35,6,2025-26,2026-27,Owner-supplied table; absent from prior-season table,Futfex valuation,2026-12-11
+SALZ,OEFBF,FC Red Bull Salzburg,90000000,4,4,13,6,1,6,16,17,19,2025-26,2026-27,Owner-supplied 2025-26 regular-season standings; Rapid Wien was in the second tier,Futfex valuation,2026-12-11
+AUWI,OEFBF,FK Austria Wien,85000000,1,2,13,10,2,1,37,3,32,2025-26,2026-27,Owner-supplied 2025-26 regular-season standings; Rapid Wien was in the second tier,Futfex valuation,2026-12-11
+STPL,OEFBF,SKN St. Pölten,80000000,2,1,14,12,1,1,41,7,37,2025-26,2026-27,Owner-supplied 2025-26 regular-season standings; Rapid Wien was in the second tier,Futfex valuation,2026-12-11
+STUR,OEFBF,SK Sturm Graz,75000000,3,3,14,10,2,2,35,11,32,2025-26,2026-27,Owner-supplied 2025-26 regular-season standings; Rapid Wien was in the second tier,Futfex valuation,2026-12-11
+VIEN,OEFBF,First Vienna FC 1894,60000000,6,6,14,3,6,5,21,28,15,2025-26,2026-27,Owner-supplied 2025-26 regular-season standings; Rapid Wien was in the second tier,Futfex valuation,2026-12-11
+RAPI,OEFBF,SK Rapid Wien,58000000,,7,14,3,5,6,16,27,14,2025-26,2026-27,Owner-supplied 2025-26 regular-season standings; Rapid Wien was in the second tier,Futfex valuation,2026-12-11
+LASK,OEFBF,LASK,55000000,7,8,14,4,2,8,13,25,14,2025-26,2026-27,Owner-supplied 2025-26 regular-season standings; Rapid Wien was in the second tier,Futfex valuation,2026-12-11
+ALTA,OEFBF,SCR Altach,50000000,5,5,14,5,3,6,22,27,18,2025-26,2026-27,Owner-supplied 2025-26 regular-season standings; Rapid Wien was in the second tier,Futfex valuation,2026-12-11
+KLEI,OEFBF,Union Kleinmünchen / BW Linz,45000000,9,9,14,2,1,11,11,40,7,2025-26,2026-27,Owner-supplied 2025-26 regular-season standings; Rapid Wien was in the second tier,Futfex valuation,2026-12-11
+SUED,OEFBF,FC Südburgenland,40000000,10,10,14,1,3,10,8,35,6,2025-26,2026-27,Owner-supplied 2025-26 regular-season table; source note cites Wikipedia,Futfex valuation,2026-12-11
 SUWO,WK,Suwon FC Women,80000000,1,1,28,20,2,6,61,24,62,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11
 HWKS,WK,Hwacheon KSPO,70000000,2,2,28,15,10,3,39,14,55,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11
 GYKH,WK,Gyeongju KHNP WFC,75000000,3,3,28,11,7,10,43,33,40,2026,2026,KWFF official WK League ranking,Futfex valuation,2026-12-11

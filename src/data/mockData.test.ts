@@ -74,10 +74,11 @@ describe('mock league availability', () => {
       const initialPrice = valuationUsd / 10_000_000;
       const leagueClubCount = expansionClubs.filter((candidate) => candidate.leagueId === club.leagueId).length;
       const rank = club.finalRank ?? null;
-      const positionAdjustment = rank === null
+      const adjustmentRank = rank === null ? null : Math.min(rank, leagueClubCount);
+      const positionAdjustment = adjustmentRank === null
         ? 0
         : Math.round(
-          (0.06 * (leagueClubCount - 1 - (rank - 1) * 2)) / (leagueClubCount - 1) * 100_000,
+          (0.06 * (leagueClubCount - 1 - (adjustmentRank - 1) * 2)) / (leagueClubCount - 1) * 100_000,
         ) / 100_000;
       const expectedAnchor = Math.round(initialPrice * (1 + positionAdjustment) * 1_000_000) / 1_000_000;
 
@@ -88,5 +89,12 @@ describe('mock league availability', () => {
       expect(club.valuationSource).toBe('Futfex valuation');
       expect(club.data?.asOfDate).toBe('2026-12-11');
     }
+
+    expect(expansionClubs.find((club) => club.id === 'FTLU')?.finalRank).toBe(9);
+    expect(expansionClubs.find((club) => club.id === 'FTLU')?.anchorPrice).toBe(5.17);
+    expect(expansionClubs.find((club) => club.id === 'LEUV')?.finalRank).toBe(1);
+    expect(expansionClubs.find((club) => club.id === 'RAAL')?.finalRank).toBeNull();
+    expect(expansionClubs.find((club) => club.id === 'SUED')?.finalRank).toBe(10);
+    expect(expansionClubs.find((club) => club.id === 'RAPI')?.finalRank).toBeNull();
   });
 });
