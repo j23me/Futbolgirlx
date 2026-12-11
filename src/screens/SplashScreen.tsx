@@ -36,10 +36,10 @@ export function SplashScreen() {
 
       <div className="relative px-6 pb-10 safe-bottom space-y-3">
         <Button
-          block size="lg" variant="secondary"
+          block size="lg" variant="primary"
           rightIcon={<ArrowRight size={18} />}
           onClick={() => navigate('walkthrough')}
-          className="bg-white text-primary-700 hover:bg-ink-50 shadow-card-lg"
+          className="shadow-card-lg"
         >
           Learn More
         </Button>
