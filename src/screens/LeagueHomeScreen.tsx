@@ -16,6 +16,7 @@ import { HIDE_OFFICIAL_CLUB_NAMES } from '../config';
 import { MOCK_CLUBS_BY_ID } from '../data';
 import { LeagueMarketSummary } from '../components/LeagueMarketSummary';
 import { CLUB_SEARCH_ALIASES } from '../data/clubSearchAliases';
+import { isLeagueMarketLive } from '../lib/leagueStatus';
 
 export function LeagueHomeScreen() {
   const { clubs, navigate, selectedLeagueId, marketError } = useApp();
@@ -221,7 +222,7 @@ function LeagueSwitcher({ onClose, clubLeagueIds }: { onClose: () => void; clubL
               <span className="block text-[10px] text-ink-400 truncate">{l.country}</span>
             </span>
             {l.active
-              ? l.id === 'nsl' ? null : <Badge tone="success">{l.seasonStatus === 'live' || l.id === 'damallsvenskan' ? 'Live' : '2027 market'}</Badge>
+              ? <Badge tone="success">{isLeagueMarketLive(l) ? 'Live' : '2027 market'}</Badge>
               : l.browseable ? <Badge tone="neutral">2027</Badge> : <Badge tone="neutral">Soon</Badge>}
           </button>
         ))}

@@ -19,6 +19,7 @@ import { USE_SUPABASE } from '../config';
 import { useAuth } from '../state/AuthContext';
 import { computePrice } from '../lib/pricing';
 import { bidPrice } from '../lib/market';
+import { isLeagueMarketLive } from '../lib/leagueStatus';
 
 interface Feature {
   key: Screen;
@@ -152,11 +153,9 @@ export function LandingScreen() {
               >
                 <div className="flex items-center gap-2">
                   <Flag code={l.countryCode} size={28} />
-                  {l.id !== 'nsl' && (
-                    <Badge tone={l.active ? 'success' : 'neutral'}>
-                      {l.seasonStatus === 'live' || l.id === 'damallsvenskan' ? 'Live' : l.active ? '2027 market' : '2027 roster'}
-                    </Badge>
-                  )}
+                  <Badge tone={l.active ? 'success' : 'neutral'}>
+                    {isLeagueMarketLive(l) ? 'Live' : l.active ? '2027 market' : '2027 roster'}
+                  </Badge>
                 </div>
                 <div>
                   <p className="font-semibold text-sm leading-tight">{l.shortName}</p>

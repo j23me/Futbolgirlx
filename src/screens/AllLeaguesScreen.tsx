@@ -6,6 +6,7 @@ import { dataService } from '../data';
 import { useApp } from '../state/AppContext';
 import type { League } from '../types';
 import { ScreenHeader, Shell } from '../components/Shell';
+import { isLeagueMarketLive } from '../lib/leagueStatus';
 
 export function AllLeaguesScreen() {
   const { navigate } = useApp();
@@ -40,7 +41,9 @@ export function AllLeaguesScreen() {
                 <span className="block truncate text-xs text-ink-400">{league.country}</span>
               </span>
               <Badge tone={canBrowse ? 'success' : 'neutral'}>
-                {league.active ? 'Open' : league.browseable ? 'Roster' : 'Soon'}
+                {league.active
+                  ? isLeagueMarketLive(league) ? 'Live' : 'Open'
+                  : league.browseable ? 'Roster' : 'Soon'}
               </Badge>
               {canBrowse
                 ? <ChevronRight size={18} className="shrink-0 text-ink-300" />

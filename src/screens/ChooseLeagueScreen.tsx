@@ -7,6 +7,7 @@ import { Flag } from '../components/Flag';
 import { dataService } from '../data';
 import type { League } from '../types';
 import { useEffect, useState } from 'react';
+import { isLeagueMarketLive } from '../lib/leagueStatus';
 
 export function ChooseLeagueScreen() {
   const { navigate, completeOnboarding, selectedLeagueId, clubs } = useApp();
@@ -51,7 +52,7 @@ export function ChooseLeagueScreen() {
                 <div className="flex items-center gap-2">
                   <p className="font-semibold truncate">{l.shortName}</p>
                   {l.active
-                    ? l.id === 'nsl' ? null : <Badge tone="success">{l.seasonStatus === 'live' || l.id === 'damallsvenskan' ? 'Live' : '2027 market'}</Badge>
+                    ? <Badge tone="success">{isLeagueMarketLive(l) ? 'Live' : '2027 market'}</Badge>
                     : l.browseable
                       ? <Badge tone="neutral">2027 roster</Badge>
                       : <Badge tone="neutral"><Lock size={10} /> Soon</Badge>}

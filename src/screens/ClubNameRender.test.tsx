@@ -146,7 +146,7 @@ describe('official club name hiding', () => {
     }
   });
 
-  it('shows only leagues with club data on the homepage', async () => {
+  it('shows leagues with club data and live status for WK League, Toppserien, and NSL', async () => {
     localStorage.clear();
     render(<AuthProvider><AppProvider><Navigate screen="landing" /></AppProvider></AuthProvider>);
     for (const league of ['NWSL', 'DAMALLSV', 'WSL', 'LIGA MX F', 'BRASIL']) {
@@ -156,10 +156,17 @@ describe('official club name hiding', () => {
     expect(swedenCard.textContent).toContain('Live');
     expect(swedenCard.textContent).not.toContain('2027 market');
     const nslCard = await screen.findByRole('button', { name: 'Browse Northern Super League' });
+    const toppserienCard = await screen.findByRole('button', { name: 'Browse Toppserien' });
+    const wkCard = await screen.findByRole('button', { name: 'Browse WK League' });
+    expect(nslCard.textContent).toContain('Live');
     expect(nslCard.textContent).not.toContain('2027 market');
+    expect(toppserienCard.textContent).toContain('Live');
+    expect(toppserienCard.textContent).not.toContain('2027 market');
+    expect(wkCard.textContent).toContain('Live');
+    expect(wkCard.textContent).not.toContain('2027 market');
   });
 
-  it('shows Damallsvenskan as live during league selection onboarding', async () => {
+  it('shows live status for markets during league selection onboarding', async () => {
     localStorage.clear();
     const view = render(
       <AuthProvider><AppProvider><ChooseLeagueScreen /></AppProvider></AuthProvider>,
@@ -168,18 +175,26 @@ describe('official club name hiding', () => {
     const swedenCard = screen.getByRole('button', { name: /DAMALLSV/ });
     expect(swedenCard.textContent).toContain('Live');
     expect(swedenCard.textContent).not.toContain('2027 market');
-    expect(screen.getByRole('button', { name: /NSL/ }).textContent).not.toContain('2027 market');
+    const nslCard = screen.getByRole('button', { name: /NSL/ });
+    expect(nslCard.textContent).toContain('Live');
+    expect(nslCard.textContent).not.toContain('2027 market');
+    expect(screen.getByRole('button', { name: /TOPPSERIEN/ }).textContent).toContain('Live');
+    expect(screen.getByRole('button', { name: /WK LEAGUE/ }).textContent).toContain('Live');
     view.unmount();
   });
 
-  it('shows Damallsvenskan as live in the league dropdown', async () => {
+  it('shows live status for markets in the league dropdown', async () => {
     localStorage.clear();
     render(<AuthProvider><AppProvider><Navigate screen="league-home" /></AppProvider></AuthProvider>);
     fireEvent.click(screen.getByRole('button', { name: 'Change league' }));
     const swedenOption = await screen.findByRole('button', { name: /DAMALLSV/ });
     expect(swedenOption.textContent).toContain('Live');
     expect(swedenOption.textContent).not.toContain('2027 market');
-    expect(screen.getByRole('button', { name: /NSL/ }).textContent).not.toContain('2027 market');
+    const nslOption = screen.getByRole('button', { name: /NSL/ });
+    expect(nslOption.textContent).toContain('Live');
+    expect(nslOption.textContent).not.toContain('2027 market');
+    expect(screen.getByRole('button', { name: /TOPPSERIEN/ }).textContent).toContain('Live');
+    expect(screen.getByRole('button', { name: /WK LEAGUE/ }).textContent).toContain('Live');
     const menu = screen.getByRole('region', { name: 'League options' });
     expect(menu.className).toContain('max-h-[calc(100dvh-5rem)]');
     expect(menu.className).toContain('overflow-y-auto');
@@ -193,7 +208,10 @@ describe('official club name hiding', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'View all leagues' }));
     await screen.findByRole('heading', { name: 'All leagues' });
     expect(screen.getByRole('button', { name: 'Browse NWSL' })).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Browse NSL' })).toBeTruthy();
+    const nslLeague = screen.getByRole('button', { name: 'Browse NSL' });
+    expect(nslLeague.textContent).toContain('Live');
+    expect(screen.getByRole('button', { name: 'Browse TOPPSERIEN' }).textContent).toContain('Live');
+    expect(screen.getByRole('button', { name: 'Browse WK LEAGUE' }).textContent).toContain('Live');
 
     fireEvent.click(screen.getByRole('button', { name: 'Browse NSL' }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Change league' })).toBeTruthy());
