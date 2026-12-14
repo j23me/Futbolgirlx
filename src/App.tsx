@@ -20,7 +20,7 @@ import { ProfileScreen } from './screens/ProfileScreen';
 import { FeatureStoreScreen } from './screens/FeatureStoreScreen';
 import { StreamScreen } from './screens/StreamScreen';
 import { AdminDashboardScreen } from './screens/AdminDashboardScreen';
-import { LogoMark, Wordmark } from './components/Logo';
+import { LogoMark } from './components/Logo';
 
 function Router() {
   const { screen } = useApp();
@@ -59,8 +59,7 @@ function Chrome() {
           aria-label="Go to Futfex home"
         >
           <span className="flex items-center gap-2">
-            <LogoMark size={22} />
-            <Wordmark className="text-lg leading-none" />
+            <LogoMark size={32} />
           </span>
           <span className="mt-0.5 text-[10px] font-medium tracking-wide text-ink-500 dark:text-ink-400">female football exchange</span>
         </button>

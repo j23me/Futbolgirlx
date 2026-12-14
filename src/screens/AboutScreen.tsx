@@ -2,17 +2,13 @@
 
 import { Shield, Sparkles, Users } from 'lucide-react';
 import { ContentPage, Section, P, UL, LI } from './ContentPage';
-import { LogoMark, Wordmark } from '../components/Logo';
+import { LogoMark } from '../components/Logo';
 
 export function AboutScreen() {
   return (
     <ContentPage title="About" subtitle="What Futfex is">
       <div className="flex items-center gap-3 p-4 rounded-2xl bg-grad-brand-soft border border-primary-200/50 dark:border-primary-800/40">
-        <LogoMark size={44} />
-        <div>
-          <Wordmark className="text-lg" />
-          <p className="text-xs text-ink-500 dark:text-ink-400">Trade shares in women's football clubs.</p>
-        </div>
+        <LogoMark size={64} className="mx-auto" />
       </div>
 
       <Section>

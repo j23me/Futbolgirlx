@@ -20,6 +20,7 @@ import { useAuth } from '../state/AuthContext';
 import { computePrice } from '../lib/pricing';
 import { bidPrice } from '../lib/market';
 import { isLeagueMarketLive } from '../lib/leagueStatus';
+import { LogoMark } from '../components/Logo';
 
 interface Feature {
   key: Screen;
@@ -78,7 +79,9 @@ export function LandingScreen() {
           <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-white/10 blur-2xl" />
           <div className="absolute -bottom-8 -left-8 w-32 h-32 rounded-full bg-secondary-400/20 blur-2xl" />
           <div className="relative text-center">
-            <h1 className="font-display font-extrabold text-3xl">futfex</h1>
+            <div className="mx-auto w-fit rounded-2xl bg-white px-4 py-2 shadow-card">
+              <LogoMark size={82} className="max-w-full" />
+            </div>
             <p className="text-xs text-white/80 tracking-wide font-medium mt-0.5">female football exchange</p>
             <p className="text-sm text-white/90 mt-2.5 max-w-[16rem] mx-auto">
               Trade virtual shares in women's football clubs. See demand move the market.

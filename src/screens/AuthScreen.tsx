@@ -5,6 +5,7 @@ import { useAuth } from '../state/AuthContext';
 import { useApp } from '../state/AppContext';
 import { Shell, ScreenHeader } from '../components/Shell';
 import { Button } from '../components/ui';
+import { LogoMark } from '../components/Logo';
 
 export function AuthScreen() {
   const {
@@ -126,6 +127,9 @@ export function AuthScreen() {
       <ScreenHeader title="Account" subtitle={user ? displayName ?? user.email : 'Sign in or create an account'} onBack={() => navigate('landing')} />
       <div className="px-4 pt-6 pb-24">
         <div className="card p-5">
+          <div className="mb-5 rounded-2xl bg-white px-4 py-3 flex items-center justify-center">
+            <LogoMark size={72} className="max-w-full" />
+          </div>
           {!USE_SUPABASE ? (
             <p className="text-sm text-ink-500 dark:text-ink-400">Supabase is disabled. The app is using local-only mode.</p>
           ) : loading ? (

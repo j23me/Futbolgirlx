@@ -3,7 +3,7 @@
 import { Home, Briefcase, GitCompare, Trophy, UserRound, Tv, DollarSign } from 'lucide-react';
 import { useApp } from '../state/AppContext';
 import type { Screen } from '../types';
-import { Logo, Wordmark } from './Logo';
+import { Logo } from './Logo';
 
 export function BottomNav() {
   const { screen, navigate } = useApp();
@@ -49,8 +49,7 @@ export function FooterNav() {
     <footer className="mt-8 border-t border-ink-200/70 dark:border-ink-800 pt-6 pb-24 px-5">
       <div className="flex items-center gap-2 mb-4">
         <button onClick={() => navigate('landing')} className="tap tap-scale flex items-center gap-2" aria-label="Go to home">
-          <Logo size={26} showWord={false} />
-          <Wordmark className="text-sm" />
+          <Logo size={34} />
         </button>
       </div>
       <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm">

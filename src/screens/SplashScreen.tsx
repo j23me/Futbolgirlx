@@ -18,13 +18,10 @@ export function SplashScreen() {
       <div className="relative flex-1 flex flex-col items-center justify-center px-8 text-center">
         <div className="relative">
           <span className="absolute inset-0 rounded-3xl bg-white/20 animate-pulse-ring" />
-          <div className="relative bg-white/15 backdrop-blur-md rounded-3xl p-4 ring-1 ring-white/30">
-            <LogoMark size={72} />
+          <div className="relative bg-white/90 backdrop-blur-md rounded-3xl px-5 py-4 ring-1 ring-white/30 shadow-card-lg">
+            <LogoMark size={140} className="mx-auto max-w-[70vw]" />
           </div>
         </div>
-        <h1 className="mt-8 font-display font-extrabold text-5xl tracking-tight drop-shadow-sm">
-          futfex
-        </h1>
         <p className="mt-1 text-sm text-white/75 font-medium tracking-wide">female football exchange</p>
         <p className="mt-3 text-lg text-white/90 font-medium max-w-xs">
           Trade virtual shares in women's football clubs.
